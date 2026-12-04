@@ -123,7 +123,7 @@ body.tablet #stage-bg{display:none}
 body.tablet input,body.tablet textarea{-webkit-user-select:text;user-select:text}
 
 /* ═════════════ Nav bar (75) ═════════════ */
-.nav{position:absolute;left:0;top:0;right:0;height:75px;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 var(--m);background:var(--cream-100);border-bottom:.5px solid var(--line)}
+.nav{position:absolute;left:0;top:0;right:0;height:75px;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 var(--m);background:transparent} /* transparent: each screen's own background runs up behind it */
 .nav-l,.nav-r{display:flex;align-items:center;gap:24px}
 .logo{display:block;padding:4px 0;line-height:0}
 .logo img{display:block;width:90px;height:auto}
@@ -221,7 +221,11 @@ body.tablet input,body.tablet textarea{-webkit-user-select:text;user-select:text
 .entry:focus-within .bar{animation-duration:.9s}
 @keyframes blink{50%{opacity:0}}
 .entry input{flex:1;min-width:0;height:72px;border:0;background:transparent;outline:none;font-size:var(--t-display);font-weight:400;letter-spacing:var(--tr-display);color:var(--cream-100);caret-color:transparent}
-.entry input::placeholder{color:var(--cream-100);opacity:1}
+.entry input::placeholder{color:var(--cream-100);opacity:.85;font-size:var(--t-body-l);letter-spacing:var(--tr-body)}
+/* empty and not typing: the hint sits centred over the suggestions, no cursor; tap to type and the cursor comes back */
+.entry:has(input:placeholder-shown) input{text-align:center}
+.entry:has(input:placeholder-shown):not(:focus-within) .bar{display:none}
+.entry input:focus::placeholder{opacity:0}
 /* keyword carousel: no clipping box — each word fades, blurs and scales by its distance from the first slot */
 .sugs{position:relative;height:239px;margin-top:20px;touch-action:none;cursor:grab}
 .sugs.dragging{cursor:grabbing}
@@ -354,7 +358,13 @@ body.tablet input,body.tablet textarea{-webkit-user-select:text;user-select:text
 /* ═════════════ 04 · CHAT WITH INGREDIENTS ═════════════ */
 #s-chat{overflow:hidden;overflow:clip;background:radial-gradient(70% 60% at 30% 45%,#F3F8EA 0%,rgba(243,248,234,0) 70%),linear-gradient(180deg,#EEF4E3 0%,#E6F0D6 100%)} /* canvas: soft green tint, not white */
 .produce{position:absolute;inset:0;transition:transform .9s var(--ease)}
-.prod{position:absolute;transition:left 1.1s var(--ease),top 1.1s var(--ease),width 1.1s var(--ease),height 1.1s var(--ease),filter 1s var(--ease),opacity 1s var(--ease)}
+.prod{position:absolute;scale:var(--ds,1);translate:var(--px,0px) var(--py,0px);transition:left 1.1s var(--ease),top 1.1s var(--ease),width 1.1s var(--ease),height 1.1s var(--ease),filter 1s var(--ease),opacity 1s var(--ease),scale 1.1s var(--ease)}
+/* depth: three layers. Near is biggest, sharpest and moves most; far is smaller, out of focus and barely moves */
+.prod[data-depth=near]{z-index:3;--ds:1.04}.prod[data-depth=mid]{z-index:2}.prod[data-depth=far]{z-index:1;--ds:.92}
+.prod[data-depth=near] .float{animation-duration:7s;--fx:12px;--fy:-18px;--fr:3deg}
+.prod[data-depth=mid] .float{animation-duration:9s;--fx:8px;--fy:-12px;--fr:2deg}
+.prod[data-depth=far] .float{animation-duration:12s;--fx:4px;--fy:-6px;--fr:1deg}
+#s-chat.talking .prod,#s-chat.filtered .prod{--ds:1}
 .prod .float{position:absolute;inset:0;filter:blur(var(--dof,0px));transition:filter .6s var(--ease);animation:float var(--fd,12s) ease-in-out infinite alternate;animation-delay:var(--fdl,0s)}
 .prod img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 18px 22px rgba(46,66,30,.16)) drop-shadow(0 3px 5px rgba(46,66,30,.10))} /* one key light for every cutout (photos graded to one exposure — see assets/originals) */
 @keyframes float{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--fx,6px),var(--fy,-10px)) rotate(var(--fr,2deg))}}
@@ -920,12 +930,10 @@ svg.cmp-ic :is(path,circle,rect){vector-effect:non-scaling-stroke;stroke-width:v
   <!-- ═════════════ 01 START ═════════════ -->
   <section class="screen on" id="s-start" aria-label="Start with one word">
     <div class="glass" aria-hidden="true"><div class="pane"></div><svg class="rim"><path/></svg></div>
-    <div class="word-side l" aria-hidden="true">I want</div>
     <div class="picker">
-      <label class="entry"><span class="bar" aria-hidden="true"></span><span class="sr">I want a … bowl</span><input id="kw" autocomplete="off" spellcheck="false" placeholder="start with keyword" maxlength="18"></label>
+      <label class="entry"><span class="bar" aria-hidden="true"></span><span class="sr">Type a word, or scroll for suggested bowls</span><input id="kw" autocomplete="off" spellcheck="false" placeholder="Scroll for suggested bowls" maxlength="18"></label>
       <div class="sugs" id="sugs"><ul></ul></div>
     </div>
-    <div class="word-side r" aria-hidden="true">bowl</div>
     <div class="pool" aria-live="polite"><svg class="p1"><path/></svg><svg class="p2"><path/></svg><svg class="p3"><path/></svg><span class="lbl">Finding your bowl…</span></div>
     <div class="tiphost sg-host" style="position:absolute;left:var(--m);bottom:calc(var(--m) + 2.5px)">
       <button class="sg cream" id="sg-start" style="position:relative" aria-label="Discover what others are ordering (something new)" aria-describedby="sg-tip"><img class="mark" src="assets/sweetie-mark-cream.png" alt=""><span class="b new on" aria-hidden="true"></span></button>
@@ -1153,7 +1161,7 @@ function tabletView(){
   if(STANDALONE&&!top) top=24; // iPad status bar height, in case env() reports 0
   // iPadOS 26 blurs everything under the status bar (tinted by theme-color, set to cream above), so the nav starts fully below it
   document.documentElement.style.height=document.body.style.height=H+'px';
-  document.documentElement.style.background='#F5F3E8'; // the strip under the status bar matches the cream nav
+  paintStrip();
   return {W,H,top};
 }
 function fit(){
@@ -1170,6 +1178,12 @@ function fit(){
   device.style.setProperty('--s',s); device.style.setProperty('--top','50%'); // always the screen's true centre, so nothing moves when the controls hide
   window.SCALE=s;
 }
+/* the strip under the status bar continues the current screen's top edge, now that the nav is transparent */
+const STRIP={start:['linear-gradient(90deg,#E1EDC8,#C5E59D 25%,#B7DE8B 50%,#C4E49C 75%,#E1EDC9)','#B7DE8B'],
+  discover:['linear-gradient(90deg,#E1EDC8,#DDEAC5 25%,#B6DD8B 50%,#D2E3BE 75%,#E1EDC9)','#B6DD8B'],chat:['#EEF4E3','#EEF4E3']};
+function paintStrip(){ const sc=document.getElementById('app').dataset.screen, [bg,tc]=STRIP[sc]||['#F5F3E8','#F5F3E8'];
+  document.documentElement.style.background=bg; const m=document.querySelector('meta[name=theme-color]'); if(m) m.content=tc; }
+if(TOUCH_TAB) new MutationObserver(paintStrip).observe(document.getElementById('app'),{attributes:true,attributeFilter:['data-screen']});
 function fitTablet(){
   const {W,H,top}=tabletView(), avail=H-top; // the artboard fills the screen below the status bar
   DH=W>H?Math.round(Math.min(1000,Math.max(760,1210*avail/W))):834;
@@ -1433,7 +1447,7 @@ async function runPool(screenEl,label='Finding your bowl…'){
 let busy=false;
 async function startNext(){
   if(busy) return; busy=true;
-  const word=kw.value.trim()||kw.placeholder&&'Fresh';
+  const word=kw.value.trim()||sugList[clamp(Math.round(kCur/SLOT),0,sugList.length-1)]||'Fresh'; // typed word, else the suggestion scrolled to the top
   kw.blur(); await runPool($('#s-start'));
   buildBowl(word); go('builder');
   setTimeout(()=>{$('#s-start').classList.remove('loading');busy=false;},900);
@@ -1843,7 +1857,17 @@ PR.style.transformOrigin=`${OX}px ${OY}px`; useLayout('all'); applyView(false);
 function clampPan(){ const L=OX+(EXT.l-OX)*zoom, R=OX+(EXT.r-OX)*zoom, T=OY+(EXT.t-OY)*zoom, B=OY+(EXT.b-OY)*zoom;
   mpan={x:clamp(mpan.x,Math.min(0,1190-R),Math.max(0,20-L)), y:clamp(mpan.y,Math.min(0,814-B),Math.max(0,95-T))}; }
 function paintCv(){ // All tab: a fixed depth of field like the Figma intro — the outer ingredients sit softly out of focus
-  PROD.forEach(p=>p.el.style.setProperty('--dof',cvFilter==='all'&&p.A&&p.A.soft?'12px':'0px')); }
+  PROD.forEach(p=>{ const all=cvFilter==='all'&&p.A;
+    p.el.dataset.depth=all?(p.A.soft?'far':p.A.w>=400?'near':'mid'):'mid'; // biggest = nearest, soft focus = farthest
+    p.el.style.setProperty('--dof',all&&p.A.soft?'12px':'0px'); }); }
+/* layered drift: every layer moves the same way, nearer layers further, so the canvas has depth even when nobody touches it.
+   A finger or mouse on the canvas leans the layers toward it (parallax). Off on other screens and with Reduced Motion. */
+{ const AMP={near:16,mid:8,far:3}, RM=matchMedia('(prefers-reduced-motion: reduce)'); let lx=0,ly=0,tx=0,ty=0;
+  chat.addEventListener('pointermove',e=>{ const r=chat.getBoundingClientRect(); tx=((e.clientX-r.left)/r.width-.5)*2; ty=((e.clientY-r.top)/r.height-.5)*2; });
+  chat.addEventListener('pointerleave',()=>{ tx=ty=0; });
+  (function drift(t){ requestAnimationFrame(drift); if(app.dataset.screen!=='chat'||RM.matches) return;
+    lx+=(tx-lx)*.04; ly+=(ty-ly)*.04; const k=talking?.35:1, sx=Math.sin(t/6200), sy=Math.sin(t/4800+1.3);
+    PROD.forEach(p=>{ const a=AMP[p.el.dataset.depth||'mid']*k; p.el.style.setProperty('--px',(a*(sx-lx*.9)).toFixed(2)+'px'); p.el.style.setProperty('--py',(a*(.6*sy-ly*.6)).toFixed(2)+'px'); }); })(0); }
 function useLayout(m){ // 'all' = the 7 bowl ingredients in the intro layout; 'grid' = every ingredient on the lattice
   PROD.forEach(p=>{ Object.assign(p,m==='all'&&p.A?{x:p.A.x,y:p.A.y,w:p.A.w,h:p.A.h}:p.L); p.el.classList.toggle('gone',m==='all'&&!p.A);
     if(p.rot0==null) p.rot0=p.el.style.getPropertyValue('--rot'); p.el.style.setProperty('--rot',m==='all'&&p.A?p.A.rot+'deg':p.rot0); }); resetProd(); }
