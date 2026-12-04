@@ -123,7 +123,7 @@ body.tablet #stage-bg{display:none}
 body.tablet input,body.tablet textarea{-webkit-user-select:text;user-select:text}
 
 /* ═════════════ Nav bar (75) ═════════════ */
-.nav{position:absolute;left:0;top:0;right:0;height:75px;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 var(--m);background:transparent} /* transparent: each screen's own background runs up behind it */
+.nav{position:absolute;left:0;top:0;right:0;height:75px;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 var(--m);background:rgba(245,243,232,.72);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border-bottom:.5px solid rgba(0,0,0,.06)} /* translucent cream: a hint of each screen shows through */
 .nav-l,.nav-r{display:flex;align-items:center;gap:24px}
 .logo{display:block;padding:4px 0;line-height:0}
 .logo img{display:block;width:90px;height:auto}
@@ -1178,9 +1178,9 @@ function fit(){
   device.style.setProperty('--s',s); device.style.setProperty('--top','50%'); // always the screen's true centre, so nothing moves when the controls hide
   window.SCALE=s;
 }
-/* the strip under the status bar continues the current screen's top edge, now that the nav is transparent */
-const STRIP={start:['linear-gradient(90deg,#E1EDC8,#C5E59D 25%,#B7DE8B 50%,#C4E49C 75%,#E1EDC9)','#B7DE8B'],
-  discover:['linear-gradient(90deg,#E1EDC8,#DDEAC5 25%,#B6DD8B 50%,#D2E3BE 75%,#E1EDC9)','#B6DD8B'],chat:['#EEF4E3','#EEF4E3']};
+/* the strip under the status bar continues the translucent nav: its cream over the current screen's top edge */
+const STRIP={start:['linear-gradient(90deg,#EFF1DF,#E8EFD3 25%,#E4EDCE 50%,#E7EFD3 75%,#EFF1DF)','#E4EDCE'],
+  discover:['linear-gradient(90deg,#EFF1DF,#EEF0DE 25%,#E3EDCE 50%,#EBEFDC 75%,#EFF1DF)','#E3EDCE'],chat:['#F3F3E7','#F3F3E7']}; // the nav's 72% cream over each screen's top edge
 function paintStrip(){ const sc=document.getElementById('app').dataset.screen, [bg,tc]=STRIP[sc]||['#F5F3E8','#F5F3E8'];
   document.documentElement.style.background=bg; const m=document.querySelector('meta[name=theme-color]'); if(m) m.content=tc; }
 if(TOUCH_TAB) new MutationObserver(paintStrip).observe(document.getElementById('app'),{attributes:true,attributeFilter:['data-screen']});
