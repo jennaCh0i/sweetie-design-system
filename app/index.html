@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#F5F3E8">
 <link rel="apple-touch-icon" href="assets/sweetie-mark-ink.png">
 <title>Sweetie — Tablet Prototype</title>
-<meta name="description" content="Sweetie (sweetgreen LLM) tablet prototype: Start with one word, Discover, Bowl builder, Chat with ingredients and Order history, using the WK01–WK05 interactions.">
+<meta name="description" content="Sweetie (sweetgreen LLM) tablet prototype: Start with one word, Bowl builder, Chat with ingredients and Order history, using the WK01–WK05 interactions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -224,10 +224,11 @@ body.tablet input,body.tablet textarea{-webkit-user-select:text;user-select:text
 .pk-change:active{background:var(--cream-100)}
 .opts{position:absolute;inset:0;pointer-events:none}
 .opt{position:absolute;width:256px;height:256px;margin:-128px 0 0 -128px;display:grid;place-items:center;
-  opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3);pointer-events:none;
-  transition:transform .8s var(--ease) calc(var(--i) * 60ms),opacity .5s var(--ease) calc(var(--i) * 60ms),filter .45s var(--snap)}
-#s-start.suggest .opt{opacity:1;transform:none;pointer-events:auto}
-#s-start.suggest .opt.far{opacity:.55;filter:blur(9px);pointer-events:none;transition-delay:calc(var(--i) * 40ms + .35s)}
+  opacity:0;transform:scale(.94);filter:blur(10px);pointer-events:none;
+  transition:opacity .35s var(--ease),transform .35s var(--ease),filter .35s var(--ease)} /* leaving: all together, quickly */
+#s-start.suggest .opt{opacity:1;transform:none;filter:none;pointer-events:auto;
+  transition:opacity .9s var(--ease) calc(.25s + var(--i) * 90ms),transform 1.1s var(--ease) calc(.25s + var(--i) * 90ms),filter .9s var(--ease) calc(.25s + var(--i) * 90ms)}
+#s-start.suggest .opt.far{opacity:.55;filter:blur(9px);pointer-events:none;transition-delay:.9s}
 .opt svg{position:absolute;left:8px;top:18px;width:240px;height:220px;filter:drop-shadow(var(--elev-2));transition:transform .7s var(--ease)}
 .opt svg path{fill:var(--cream-100);transition:fill .7s var(--ease)}
 .opt span{position:relative;font-size:var(--t-body-l);letter-spacing:var(--tr-body-l);color:var(--green-950);transition:color .7s var(--ease)}
@@ -267,28 +268,8 @@ body.tablet input,body.tablet textarea{-webkit-user-select:text;user-select:text
 .loading .pool.done svg{filter:drop-shadow(0 0 4px rgba(255,255,255,.22))}
 @keyframes ripple{0%,100%{transform:translate(-50%,-50%) scale(.94);opacity:.75}50%{transform:translate(-50%,-50%) scale(1.04);opacity:1}}
 /* while the loader runs, only the green gradient and the loader stay on screen */
-#s-start>*:not(.pool),#s-discover>*:not(.pool){transition:opacity .8s var(--ease),filter .8s var(--ease)}
-#s-start.loading>*:not(.pool),#s-discover.loading>*:not(.pool){opacity:0 !important;filter:blur(8px) !important;pointer-events:none}
-
-/* ═════════════ 02 · DISCOVER ═════════════ */
-#s-discover{background:var(--glow);overflow:hidden;overflow:clip;touch-action:none;cursor:grab}
-#s-discover.grabbing{cursor:grabbing}
-.field{position:absolute;left:0;top:0;width:0;height:0}
-.khex{position:absolute;width:256px;height:256px;margin:-128px 0 0 -128px;display:grid;place-items:center;transition:transform 0.63s var(--snap),opacity 0.54s var(--snap),filter 0.45s var(--snap)}
-.khex svg{position:absolute;left:8px;top:18px;width:240px;height:220px;filter:drop-shadow(var(--elev-2));transition:transform .7s var(--ease)}
-.khex svg path{fill:var(--cream-100);transition:fill .7s var(--ease)}
-.khex span{position:relative;font-size:var(--t-body-l);letter-spacing:var(--tr-body-l);color:var(--green-950);transition:color .7s var(--ease)}
-.khex:hover svg{transform:scale(1.04)}
-.khex:focus,.khex:focus-visible{outline:none}
-.khex:focus-visible svg path{stroke:var(--green-950);stroke-width:3}
-.khex.sel svg path{fill:var(--green-950)}
-.khex.sel span{color:var(--cream-100)}
-.khex.sel svg{transform:scale(1.08)}
-#s-discover.picking .khex:not(.sel){opacity:.25 !important;filter:blur(6px) !important}
-.disc-title{position:absolute;left:455px;top:389px;width:300px;text-align:center;font-size:var(--t-title);line-height:44px;letter-spacing:var(--tr-title);color:var(--cream-100);pointer-events:none;transition:opacity .6s var(--ease)}
-#s-discover.picking .disc-title{opacity:0}
-#s-discover .exp-host{position:absolute;right:var(--m);bottom:var(--m)}
-#s-discover .expand{position:relative}
+#s-start>*:not(.pool){transition:opacity .8s var(--ease),filter .8s var(--ease)}
+#s-start.loading>*:not(.pool){opacity:0 !important;filter:blur(8px) !important;pointer-events:none}
 
 /* ═════════════ 03 · BOWL BUILDER ═════════════ */
 #s-builder .left{position:absolute;left:0;top:75px;width:690px;bottom:0;background:var(--bg-builder);border-right:.5px solid var(--line)}
@@ -869,7 +850,7 @@ label.li:hover .sel:checked+.cb::before{opacity:.85}
 #app.kb-on .toast{bottom:calc(var(--kbh) + 20px)}
 
 /* taller iPads (12.9″ = 907 pt artboard): the centred stages move down by half the extra height so they stay centred */
-#s-start :is(.glass,.word-side,.picker,.pool,.picked,.opts),#s-discover :is(.field,.disc-title),#s-chat :is(.chat-head,.produce){translate:0 calc(var(--xh) / 2)}
+#s-start :is(.glass,.word-side,.picker,.pool,.picked,.opts),#s-chat :is(.chat-head,.produce){translate:0 calc(var(--xh) / 2)}
 
 /* ═════════════ HIT AREAS (Apple HIG: every control ≥ 44 × 44 pt) ═════════════
    Small visuals keep their size; an invisible ::after grows the tap target to at least 44 × 44. */
@@ -959,24 +940,10 @@ svg.cmp-ic :is(path,circle,rect){vector-effect:non-scaling-stroke;stroke-width:v
     <div class="opts" id="opts" role="list" aria-label="Suggested bowls"></div>
     <div class="pool" aria-live="polite"><svg class="p1"><path/></svg><svg class="p2"><path/></svg><svg class="p3"><path/></svg><span class="lbl">Finding your bowl…</span></div>
     <div class="tiphost sg-host" style="position:absolute;left:var(--m);bottom:calc(var(--m) + 2.5px)">
-      <button class="sg cream" id="sg-start" style="position:relative" aria-label="Discover what others are ordering (something new)" aria-describedby="sg-tip"><img class="mark" src="assets/sweetie-mark-cream.png" alt=""><span class="b new on" aria-hidden="true"></span></button>
-      <div class="tip up left rich" role="tooltip" id="sg-tip"><h4>Trending near you</h4><p>Pre-workout bowls — 12 orders today.</p><button class="act" data-go="discover">Explore</button></div>
+      <button class="sg cream" id="sg-start" style="position:relative" aria-label="See trending bowls near you" aria-describedby="sg-tip"><img class="mark" src="assets/sweetie-mark-cream.png" alt=""><span class="b new on" aria-hidden="true"></span></button>
+      <div class="tip up left rich" role="tooltip" id="sg-tip"><h4>Trending near you</h4><p>Pre-workout bowls — 12 orders today.</p><button class="act" id="sg-explore">Explore</button></div>
     </div>
     <button class="bt next" type="button" data-tone="serene" data-level="1" data-kind="tx" id="next"><span class="bt-label">Next</span></button>
-  </section>
-
-  <!-- ═════════════ 02 DISCOVER ═════════════ -->
-  <section class="screen" id="s-discover" aria-label="Discover">
-    <div class="field" id="field"></div>
-    <h2 class="disc-title">Discover what others are ordering</h2>
-    <div class="tiphost" style="position:absolute;left:var(--m);bottom:calc(var(--m) + 2.5px)">
-      <button class="sg ink" data-go="start" style="position:relative" aria-label="Back to start with one word"><img class="mark" src="assets/sweetie-mark-ink.png" alt=""></button>
-    </div>
-    <div class="tiphost exp-host">
-      <button class="expand" id="recenter" aria-label="Move around" aria-describedby="mv1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l3.4 3.4M4 4h3M4 4v3M20 4l-3.4 3.4M20 4h-3M20 4v3M4 20l3.4-3.4M4 20h3M4 20v-3M20 20l-3.4-3.4M20 20h-3M20 20v-3"/><g transform="translate(12 12) scale(.88) translate(-12.49 -14.65)" stroke-width="1.7"><path d="M11 16.5v-6.3a1.1 1.1 0 0 1 2.2 0v3.1l.4-.1a1 1 0 0 1 1.3.8l.1.3a1 1 0 0 1 1.3.9v2.1c0 1.7-1.2 2.9-2.9 2.9h-.8a2.9 2.9 0 0 1-2.4-1.3l-1.4-2.1a.9.9 0 0 1 1.4-1.1z" fill="var(--cream-100)"/></g></svg></button>
-      <div class="tip up rightish plain mustard" role="tooltip" id="mv1">drag to move around · tap to recenter</div>
-    </div>
-    <div class="pool" style="z-index:3"><svg class="p1"><path/></svg><svg class="p2"><path/></svg><svg class="p3"><path/></svg><span class="lbl">Finding your bowl…</span></div>
   </section>
 
   <!-- ═════════════ 03 BOWL BUILDER ═════════════ -->
@@ -1049,12 +1016,12 @@ svg.cmp-ic :is(path,circle,rect){vector-effect:non-scaling-stroke;stroke-width:v
   <div class="toast" id="toast" role="status"></div>
 </div>
   <div id="sb-scrim"></div>
-  <aside id="sb" data-tone="elegant" aria-label="Sweetie sidebar" aria-hidden="true"><div class="sb-top"><span class="sb-brand">sweetie</span><button class="sb-x" type="button" id="sb-x" aria-label="Close sidebar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p class="sb-h">Order</p><button class="sb-i" type="button" data-sb="start"><svg viewBox="0 0 24 24"><path d="M12 3.2l7.6 4.4v8.8L12 20.8l-7.6-4.4V7.6z"/></svg><span>Sweetie</span></button><button class="sb-i" type="button" data-sb="discover"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.2 8.8l-1.9 4.5-4.5 1.9 1.9-4.5z"/></svg><span>Discover</span></button><button class="sb-i" type="button" data-sb="builder"><svg viewBox="0 0 24 24"><path d="M3.5 11.5h17a8.5 7 0 0 1-17 0z"/><path d="M8 8.5c.8-1.8 2.8-2 4-.6M13 7.6c1.1-1.5 3-1.3 3.8.4"/></svg><span>Bowl builder</span></button><button class="sb-i" type="button" data-sb="chat"><svg viewBox="0 0 24 24"><path d="M4.5 5.5h15v10h-9.5l-4 3.3v-3.3H4.5z"/></svg><span>Chat with ingredients</span></button><button class="sb-i" type="button" data-sb="bag"><svg viewBox="0 0 24 24"><path d="M6 8.5h12l-1 11H7z"/><path d="M9 8.5a3 3 0 0 1 6 0"/></svg><span>Bag</span></button><p class="sb-h">You</p><button class="sb-i" type="button" data-sb="orders"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Order history</span></button><button class="sb-i" type="button" data-sb="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.3"/><path d="M5.5 19.5c1.3-3.2 3.8-4.8 6.5-4.8s5.2 1.6 6.5 4.8"/></svg><span>Dietary &amp; profile</span></button></aside>
+  <aside id="sb" data-tone="elegant" aria-label="Sweetie sidebar" aria-hidden="true"><div class="sb-top"><span class="sb-brand">sweetie</span><button class="sb-x" type="button" id="sb-x" aria-label="Close sidebar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p class="sb-h">Order</p><button class="sb-i" type="button" data-sb="start"><svg viewBox="0 0 24 24"><path d="M12 3.2l7.6 4.4v8.8L12 20.8l-7.6-4.4V7.6z"/></svg><span>Sweetie</span></button><button class="sb-i" type="button" data-sb="builder"><svg viewBox="0 0 24 24"><path d="M3.5 11.5h17a8.5 7 0 0 1-17 0z"/><path d="M8 8.5c.8-1.8 2.8-2 4-.6M13 7.6c1.1-1.5 3-1.3 3.8.4"/></svg><span>Bowl builder</span></button><button class="sb-i" type="button" data-sb="chat"><svg viewBox="0 0 24 24"><path d="M4.5 5.5h15v10h-9.5l-4 3.3v-3.3H4.5z"/></svg><span>Chat with ingredients</span></button><button class="sb-i" type="button" data-sb="bag"><svg viewBox="0 0 24 24"><path d="M6 8.5h12l-1 11H7z"/><path d="M9 8.5a3 3 0 0 1 6 0"/></svg><span>Bag</span></button><p class="sb-h">You</p><button class="sb-i" type="button" data-sb="orders"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Order history</span></button><button class="sb-i" type="button" data-sb="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.3"/><path d="M5.5 19.5c1.3-3.2 3.8-4.8 6.5-4.8s5.2 1.6 6.5 4.8"/></svg><span>Dietary &amp; profile</span></button></aside>
 </div>
 
 <nav class="flowbar" aria-label="Flows">
   <a class="home" href="../index.html" aria-label="Back to the Sweetie main page">← Sweetie</a><a class="home" href="phone.html" aria-label="Open the iPhone prototype">iPhone</a><span class="sep"></span>
-  <button data-flow="start">01 Start</button><button data-flow="discover">02 Discover</button><button data-flow="builder">03 Bowl builder</button><button data-flow="chat">04 Chat</button><button data-flow="orders">05 Order history</button><button data-flow="bag">06 Bag</button>
+  <button data-flow="start">01 Start</button><button data-flow="builder">02 Bowl builder</button><button data-flow="chat">03 Chat</button><button data-flow="orders">04 Order history</button><button data-flow="bag">05 Bag</button>
   <span class="sep"></span><span class="seg dev-seg" id="dev-seg" role="group" aria-label="iPad size"><button data-dev="11" aria-pressed="true">iPad 11″</button><button data-dev="12.9" aria-pressed="false">iPad Pro 12.9″</button></span><span class="sep"></span><button id="stage-btn">Background</button><button id="rec" title="Hide the controls (press H to bring them back)">Hide for recording</button><button id="full" title="Fill the screen (for iPad)">Full screen</button>
 </nav>
 <p class="notes" id="notes"></p>
@@ -1202,8 +1169,7 @@ function fit(){
   window.SCALE=s;
 }
 /* the strip under the status bar continues the translucent nav: its cream over the current screen's top edge */
-const STRIP={start:['linear-gradient(90deg,#EFF1DF,#E8EFD3 25%,#E4EDCE 50%,#E7EFD3 75%,#EFF1DF)','#E4EDCE'],
-  discover:['linear-gradient(90deg,#EFF1DF,#EEF0DE 25%,#E3EDCE 50%,#EBEFDC 75%,#EFF1DF)','#E3EDCE'],chat:['#F3F3E7','#F3F3E7']}; // the nav's 72% cream over each screen's top edge
+const STRIP={start:['linear-gradient(90deg,#EFF1DF,#E8EFD3 25%,#E4EDCE 50%,#E7EFD3 75%,#EFF1DF)','#E4EDCE'],chat:['#F3F3E7','#F3F3E7']}; // the nav's 72% cream over each screen's top edge
 function paintStrip(){ const sc=document.getElementById('app').dataset.screen, [bg,tc]=STRIP[sc]||['#F5F3E8','#F5F3E8'];
   document.documentElement.style.background=bg; const m=document.querySelector('meta[name=theme-color]'); if(m) m.content=tc; }
 if(TOUCH_TAB) new MutationObserver(paintStrip).observe(document.getElementById('app'),{attributes:true,attributeFilter:['data-screen']});
@@ -1318,7 +1284,6 @@ const cap=s=>s.replace(/(^|\s)\w/g,m=>m.toUpperCase());
 /* ═════════════ Navigation ═════════════ */
 const NOTES={
   start:'<b>01 Start</b> · WK02 sg badge “New” + rich tooltip · WK02 location &amp; bag tooltips · WK01 Pool loader on next',
-  discover:'<b>02 Discover</b> · drag the honeycomb · WK02 move-canvas tooltip · WK01 Pool loader when you pick a word',
   builder:'<b>03 Bowl builder</b> · WK04 ingredient sliders (None removes) · WK02 ingredient tags + badges · WK01 Pool loader on Order (same as 01 → 03)',
   chat:'<b>04 Chat</b> · layout from Figma Desktop · Intro · WK02 “Chat with …” tooltip on hover &amp; move-canvas rich tooltip · WK01 Petal typing indicator · status pill fills as pickup nears',
   done:'<b>Order placed</b> · order number, ready time from the real clock, Placed → Preparing → Ready progress, receipt · pickup pill stays in the top bar',
@@ -1345,7 +1310,7 @@ $$('.flowbar [data-flow]').forEach(b=>b.onclick=()=>{
 });
 addEventListener('keydown',e=>{
   if(e.target.closest('input')) return;
-  const k={'1':'start','2':'discover','3':'builder','4':'chat','5':'orders','6':'bag'}[e.key];
+  const k={'1':'start','2':'builder','3':'chat','4':'orders','5':'bag'}[e.key];
   if(k&&!e.metaKey&&!e.ctrlKey){ if(k==='builder'&&!state.built) buildBowl('Refreshing'); if(k==='bag') seedBag(); go(k); }
   if(e.key==='Escape'){ closeSheet(); $$('.tiphost.show').forEach(h=>h.classList.remove('show')); }
 });
@@ -1473,8 +1438,8 @@ let busy=false;
 /* one word → six bowls around it */
 const OPTNAMES={fresh:[['Citrus Crunch','Crisp and citrusy'],['Garden Reset','Fresh and green']],protein:[['Power Greens','High protein'],['Post-workout','Refuel and recover']],
   comfort:[['Warm Harvest','Warm and filling'],['Cozy Rice','Soft and grounding']],light:[['Salmon Glow','Light and clean'],['Clean Greens','Bright and lean']]};
-const RING=[[605,157],[333,306],[877,306],[333,604],[877,604],[605,753]], STAGE_C=[605,457]; // Discover's inner ring
-const OUTER=[[61,157],[61,455],[61,753],[1149,157],[1149,455],[1149,753],[333,8],[877,8],[333,902],[877,902]]; // Discover's outer cells, shown blurred
+const RING=[[605,157],[333,306],[877,306],[333,604],[877,604],[605,753]], STAGE_C=[605,457], CW=[0,5,1,4,2,3]; // honeycomb inner ring; CW = clockwise entrance order
+const OUTER=[[61,157],[61,455],[61,753],[1149,157],[1149,455],[1149,753],[333,8],[877,8],[333,902],[877,902]]; // the honeycomb's outer cells, shown blurred
 const PHOTO={fresh:'bowl-fresh',protein:'bowl-postworkout',comfort:'bowl-comfort',light:'bowl-salmon'};
 function openSuggest(word){
   const S=$('#s-start'), main=presetFor(word), keys=[main,...['fresh','protein','comfort','light'].filter(k=>k!==main)];
@@ -1484,7 +1449,7 @@ function openSuggest(word){
   $('#pk-word').textContent='“'+word.toLowerCase()+'”';
   const hex=(x,y,i,cls,label,data)=>`<button class="opt${cls}" type="button" ${data} style="left:${x}px;top:${y}px;--i:${i};--dx:${STAGE_C[0]-x}px;--dy:${STAGE_C[1]-y}px"><svg viewBox="0 0 240 220" aria-hidden="true"><path d="${HX}"/></svg><span>${label}</span></button>`;
   const others=KEYWORDS.filter(k=>k.toLowerCase()!==word.toLowerCase());
-  $('#opts').innerHTML=list.map(([nm,tag,k],i)=>hex(RING[i][0],RING[i][1],i,'',nm,`role="listitem" data-name="${nm}" data-k="${k}" aria-label="${nm} bowl, ${tag}"`)).join('')
+  $('#opts').innerHTML=list.map(([nm,tag,k],i)=>hex(RING[i][0],RING[i][1],CW[i],'',nm,`role="listitem" data-name="${nm}" data-k="${k}" aria-label="${nm} bowl, ${tag}"`)).join('')
     +OUTER.map(([x,y],i)=>hex(x,y,i,' far',others[i%others.length],'tabindex="-1" aria-hidden="true"')).join('');
   kw.blur(); requestAnimationFrame(()=>requestAnimationFrame(()=>S.classList.add('suggest')));
 }
@@ -1500,83 +1465,11 @@ function startNext(){
   openSuggest(word);
 }
 $('#next').onclick=startNext;
-$('#sg-start').onclick=()=>go('discover');
+$('#sg-start').onclick=$('#sg-explore').onclick=()=>{ kw.value='Pre-workout'; renderSugs(); openSuggest('Pre-workout'); }; // trending near you
 const ENTER={};
 ENTER.start=()=>{ closeSuggest(); setTimeout(()=>kw.focus({preventScroll:true}),400); };
 
-/* ═════════════ 02 · DISCOVER (drag the honeycomb) ═════════════ */
-const field=$('#field'), disc=$('#s-discover');
-const DWORDS=['balanced','Pre-workout','Comforting','Citrusy','clean','high protein','cozy','tangy','chicken','Home','warm','crunchy','light','spicy','Yummy','Salty','fresh','energetic','green','zesty','hearty','bright','nutty','smoky','sweet','calm','crisp','herby','bold','simple'];
-const HX=hexD(240,220,40), hexes=[];
-(function(){
-  // honeycomb from the Figma frame: columns 272 apart, rows 298 apart, odd columns offset 149
-  let k=0; const ring=[[477,178],[205,327],[749,327],[205,625],[749,625],[477,774]]; // near-centre cells get the headline words
-  for(let c=-3;c<=7;c++) for(let r=-2;r<=4;r++){
-    const x=-67+128+c*272, y=(c%2?29-149:29)+128+r*298; // centres
-    hexes.push({x,y});
-  }
-  // order: closest to centre first, so the Figma words land where they do in the design
-  const C=[605,457]; hexes.sort((a,b)=>Math.hypot(a.x-C[0],a.y-C[1])-Math.hypot(b.x-C[0],b.y-C[1]));
-  const FIX={'605,157':'balanced','333,306':'Pre-workout','877,306':'Comforting','333,604':'Citrusy','877,604':'clean','605,753':'high protein',
-    '333,8':'cozy','877,8':'tangy','61,157':'chicken','1149,157':'Home','61,455':'warm','1149,455':'crunchy','61,753':'light','1149,753':'spicy','333,902':'Yummy','877,902':'Salty'};
-  const rest=DWORDS.filter(w=>!Object.values(FIX).includes(w)); let ri=0;
-  hexes.forEach((h,i)=>{ h.word=FIX[h.x+','+h.y]||rest[(ri++)%rest.length]; });
-  hexes.forEach((h,i)=>{
-    const el=document.createElement('button'); el.className='khex'; el.type='button';
-    el.style.left=h.x+'px'; el.style.top=h.y+'px';
-    el.innerHTML=`<svg viewBox="0 0 240 220" aria-hidden="true"><path d="${HX}"/></svg><span>${h.word[0].toUpperCase()+h.word.slice(1)}</span>`;
-    el.dataset.word=h.word; h.el=el; field.appendChild(el);
-  });
-})();
-let pan={x:0,y:0}, vel={x:0,y:0}, dDrag=null, raf=null;
-function paintField(){
-  field.style.transform=`translate(${pan.x}px,${pan.y}px)`;
-  const C=[605,457];
-  const T=1-sstep(20,150,Math.hypot(pan.x,pan.y)); // title visibility: fades out as you move the canvas
-  const tt=$('.disc-title'); tt.style.opacity=T.toFixed(3); tt.style.filter=T<1?`blur(${((1-T)*6).toFixed(1)}px)`:''; tt.style.transform=`scale(${(.96+.04*T).toFixed(3)})`;
-  hexes.forEach(h=>{
-    const d=Math.hypot(h.x+pan.x-C[0],(h.y+pan.y-C[1])*1.15);
-    // a hexagon in the middle stays tucked away only while the title is showing; drag and it grows into place as the title fades
-    const b=clamp((d-430)/160,0,1), near=clamp(1-(d-60)/120,0,1)*T, ns=near>0?.6+.4*(1-near):1;
-    h.el.style.filter=b>0||near>0?`blur(${(b*9+near*6).toFixed(1)}px)`:'none';
-    h.el.style.opacity=clamp(1-b*.45-near,0,1).toFixed(2);
-    h.el.style.transform=near>0?`scale(${ns.toFixed(3)})`:'';
-    h.el.style.pointerEvents=b>.6||near>.5?'none':'';
-    h.el.tabIndex=b>.6?-1:0;
-  });
-}
-disc.addEventListener('pointerdown',e=>{
-  if(e.target.closest('.tiphost')) return;
-  cancelAnimationFrame(raf); dDrag={x:e.clientX,y:e.clientY,px:pan.x,py:pan.y,t:performance.now(),moved:false,id:e.pointerId,lx:e.clientX,ly:e.clientY,amb:disc.classList.contains('ambient')};
-});
-disc.addEventListener('pointermove',e=>{
-  if(!dDrag) return; const dx=(e.clientX-dDrag.x)/SCALE, dy=(e.clientY-dDrag.y)/SCALE;
-  if(!dDrag.moved&&Math.hypot(dx,dy)>6){dDrag.moved=true;disc.classList.add('grabbing');disc.setPointerCapture(dDrag.id); if(dDrag.amb){ keepPan=true; go('discover'); }}
-  if(dDrag.moved){ const now=performance.now(), dt=Math.max(1,now-dDrag.t);
-    vel={x:(e.clientX-dDrag.lx)/SCALE/dt*16,y:(e.clientY-dDrag.ly)/SCALE/dt*16}; dDrag.t=now; dDrag.lx=e.clientX; dDrag.ly=e.clientY;
-    pan={x:clamp(dDrag.px+dx,-1100,1100),y:clamp(dDrag.py+dy,-700,700)}; paintField(); }
-});
-disc.addEventListener('pointerup',e=>{
-  if(!dDrag) return; const moved=dDrag.moved, dDrag_amb=dDrag.amb; dDrag=null; disc.classList.remove('grabbing');
-  if(moved){ const step=()=>{vel.x*=.93;vel.y*=.93; pan={x:clamp(pan.x+vel.x,-1100,1100),y:clamp(pan.y+vel.y,-700,700)}; paintField(); if(Math.hypot(vel.x,vel.y)>.3) raf=requestAnimationFrame(step);}; raf=requestAnimationFrame(step); }
-  else if(dDrag_amb) go('discover'); // a tap on the blurred background just brings Discover into focus
-  else { const h=e.target.closest('.khex'); if(h) pickHex(h); }
-});
-disc.addEventListener('pointercancel',()=>{dDrag=null;disc.classList.remove('grabbing')});
-disc.addEventListener('keydown',e=>{const h=e.target.closest('.khex'); if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickHex(h);}});
-$('#recenter').onclick=()=>{ field.style.transition='transform .9s var(--ease)'; pan={x:0,y:0}; paintField(); setTimeout(()=>field.style.transition='',950); };
-async function pickHex(h){
-  if(busy) return; busy=true;
-  h.classList.add('sel'); disc.classList.add('picking'); await wait(700);
-  await runPool(disc);
-  buildBowl(cap(h.dataset.word)); go('builder');
-  setTimeout(()=>{disc.classList.remove('loading','picking'); h.classList.remove('sel'); busy=false;},900);
-}
-let keepPan=false;
-ENTER.discover=()=>{ if(!keepPan) pan={x:0,y:0}; keepPan=false; paintField(); };
-// back on Start: the honeycomb eases home behind the glass
-{ const prevStart=ENTER.start; ENTER.start=(...a)=>{ prevStart&&prevStart(...a); cancelAnimationFrame(raf); if(pan.x||pan.y){ field.style.transition='transform .9s var(--ease),filter .9s var(--ease),opacity .9s var(--ease)'; pan={x:0,y:0}; paintField(); setTimeout(()=>field.style.transition='',950);} }; }
-paintField();
+const HX=hexD(240,220,40); // rounded hexagon shared by the bowl options
 
 /* ═════════════ WK04 slider engine ═════════════ */
 function slider(el,o){
