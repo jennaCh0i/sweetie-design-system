@@ -944,8 +944,7 @@ svg.cmp-ic :is(path,circle,rect){vector-effect:non-scaling-stroke;stroke-width:v
     <div class="opts" id="opts" role="list" aria-label="Suggested bowls"></div>
     <div class="pool" aria-live="polite"><svg class="p1"><path/></svg><svg class="p2"><path/></svg><svg class="p3"><path/></svg><span class="lbl">Finding your bowl…</span></div>
     <div class="tiphost sg-host" style="position:absolute;left:var(--m);bottom:calc(var(--m) + 2.5px)">
-      <button class="sg cream" id="sg-start" style="position:relative" aria-label="See trending bowls near you" aria-describedby="sg-tip"><img class="mark" src="assets/sweetie-mark-cream.png" alt=""><span class="b new on" aria-hidden="true"></span></button>
-      <div class="tip up left rich" role="tooltip" id="sg-tip"><h4>Trending near you</h4><p>Pre-workout bowls — 12 orders today.</p><button class="act" id="sg-explore">Explore</button></div>
+      <button class="sg cream" id="sg-start" style="position:relative" aria-label="See trending bowls near you"><img class="mark" src="assets/sweetie-mark-cream.png" alt=""><span class="b new on" aria-hidden="true"></span></button>
     </div>
     <button class="bt next" type="button" data-tone="serene" data-level="1" data-kind="tx" id="next"><span class="bt-label">Next</span></button>
   </section>
@@ -1469,7 +1468,7 @@ function startNext(){
   openSuggest(word);
 }
 $('#next').onclick=startNext;
-$('#sg-start').onclick=$('#sg-explore').onclick=()=>{ kw.value='Pre-workout'; renderSugs(); openSuggest('Pre-workout'); }; // trending near you
+$('#sg-start').onclick=()=>{ kw.value='Pre-workout'; renderSugs(); openSuggest('Pre-workout'); }; // trending near you
 const ENTER={};
 ENTER.start=()=>{ closeSuggest(); setTimeout(()=>kw.focus({preventScroll:true}),400); };
 
