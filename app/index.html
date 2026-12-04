@@ -208,18 +208,33 @@ body.tablet input,body.tablet textarea{-webkit-user-select:text;user-select:text
 .expand[aria-pressed=true] g path{fill:var(--green-950)}
 
 /* ═════════════ 01 · START WITH ONE WORD ═════════════ */
-#s-start{background:transparent;z-index:2;pointer-events:none} /* Start floats over Discover: only its own controls take touches */
-#s-start :is(.glass,.picker,.next,.tiphost,.explore-hint){pointer-events:auto}
-/* Start + Discover, one place: on Start the Discover honeycomb waits behind the glass, blurred and drifting.
-   Drag the background (or tap a blurred hexagon) and it comes into focus as Discover; the sweetie button brings Start back. */
-#s-discover.ambient{opacity:1;visibility:visible;filter:none;z-index:1}
-#s-discover .field{transition:filter .9s var(--ease),opacity .9s var(--ease)}
-#s-discover.ambient .field{filter:blur(8px);opacity:.5;animation:amb 22s ease-in-out infinite}
-@keyframes amb{0%,100%{translate:0 0}33%{translate:-26px 14px}66%{translate:20px -12px}}
-#s-discover .disc-title,#s-discover>.tiphost{transition:opacity .6s var(--ease)}
-#s-discover.ambient .disc-title,#s-discover.ambient>.tiphost{opacity:0!important;pointer-events:none}
-.explore-hint{position:absolute;left:50%;bottom:calc(var(--m) + 14px);transform:translateX(-50%);font-size:var(--t-body-s);letter-spacing:var(--tr-body);color:var(--cream-100);opacity:.85;white-space:nowrap;background:none;border:0;cursor:pointer}
-@media (prefers-reduced-motion:reduce){#s-discover.ambient .field{animation:none}}
+#s-start{background:var(--glow)}
+/* ── one word → six bowls: the glass zooms out and settles in the middle, and bowls picked for that word open around it ── */
+.glass{transform-origin:316.5px 296.5px;transition:transform .9s var(--ease)}
+#s-start .picker,#s-start .next{transition:opacity .5s var(--ease),filter .5s var(--ease),transform .27s var(--snap)}
+#s-start.suggest .glass{transform:scale(.44)}
+#s-start.suggest .picker,#s-start.suggest .next{opacity:0;filter:blur(6px);pointer-events:none}
+.picked{position:absolute;left:485px;top:352px;width:240px;height:196px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
+#s-start.suggest .picked{opacity:1;pointer-events:auto;transition-delay:.35s}
+.pk-cap{font-size:var(--t-caption);letter-spacing:.06em;text-transform:uppercase;color:var(--cream-100);opacity:.85}
+.pk-word{margin:4px 0 6px;font-size:var(--t-heading);line-height:32px;letter-spacing:var(--tr-heading);color:var(--white);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk-sub{font-size:var(--t-caption);line-height:17px;color:var(--cream-100);opacity:.85;max-width:190px}
+.pk-change{position:relative;margin-top:10px;height:32px;padding:0 14px;border-radius:var(--r-pill);font-size:var(--t-caption);color:var(--green-950);background:rgba(245,243,232,.85);transition:background .2s var(--ease)}
+.pk-change::after{content:"";position:absolute;inset:-6px -2px}
+.pk-change:active{background:var(--cream-100)}
+.opts{position:absolute;inset:0;pointer-events:none}
+.opt{position:absolute;width:220px;height:204px;margin:-102px 0 0 -110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;
+  opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3);pointer-events:none;
+  transition:transform .8s var(--ease) calc(var(--i) * 60ms),opacity .5s var(--ease) calc(var(--i) * 60ms),filter .45s var(--snap)}
+#s-start.suggest .opt{opacity:1;transform:none;pointer-events:auto}
+.opt svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(var(--elev-2));transition:transform .6s var(--ease)}
+.opt svg path{fill:var(--cream-100);transition:fill .6s var(--ease)}
+.opt img{position:relative;width:76px;height:76px;object-fit:contain;margin-bottom:4px}
+.opt b{position:relative;font-weight:400;font-size:var(--t-body);line-height:22px;letter-spacing:var(--tr-body);color:var(--green-950);max-width:170px}
+.opt small{position:relative;font-size:var(--t-caption);line-height:17px;color:var(--text-3,#595959);transition:color .6s var(--ease)}
+.opt:hover svg{transform:scale(1.04)}
+.opt.chosen svg path{fill:var(--green-950)} .opt.chosen b,.opt.chosen small{color:var(--cream-100)} .opt.chosen svg{transform:scale(1.06)}
+#s-start.choosing .opt:not(.chosen){opacity:.25;filter:blur(6px)}
 .glass{position:absolute;left:288px;top:153px;width:633px;height:593px}
 .glass .pane{display:none}
 .glass svg.rim{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(var(--elev-2))}
@@ -232,10 +247,7 @@ body.tablet input,body.tablet textarea{-webkit-user-select:text;user-select:text
 .entry:focus-within .bar{animation-duration:.9s}
 @keyframes blink{50%{opacity:0}}
 .entry input{flex:1;min-width:0;height:72px;border:0;background:transparent;outline:none;font-size:var(--t-display);font-weight:400;letter-spacing:var(--tr-display);color:var(--cream-100);caret-color:transparent}
-.entry input::placeholder{color:var(--cream-100);opacity:.85;font-size:var(--t-body-l);letter-spacing:var(--tr-body)}
-/* empty and not typing: the hint sits centred over the suggestions, no cursor; tap to type and the cursor comes back */
-.entry:has(input:placeholder-shown) input{text-align:center}
-.entry:has(input:placeholder-shown) .bar{display:none} /* the cursor appears once you type */
+.entry input::placeholder{color:var(--cream-100);opacity:1}
 /* keyword carousel: no clipping box — each word fades, blurs and scales by its distance from the first slot */
 .sugs{position:relative;height:239px;margin-top:20px;touch-action:none;cursor:grab}
 .sugs.dragging{cursor:grabbing}
@@ -858,7 +870,7 @@ label.li:hover .sel:checked+.cb::before{opacity:.85}
 #app.kb-on .toast{bottom:calc(var(--kbh) + 20px)}
 
 /* taller iPads (12.9″ = 907 pt artboard): the centred stages move down by half the extra height so they stay centred */
-#s-start :is(.glass,.word-side,.picker,.pool),#s-discover :is(.field,.disc-title),#s-chat :is(.chat-head,.produce){translate:0 calc(var(--xh) / 2)}
+#s-start :is(.glass,.word-side,.picker,.pool,.picked,.opts),#s-discover :is(.field,.disc-title),#s-chat :is(.chat-head,.produce){translate:0 calc(var(--xh) / 2)}
 
 /* ═════════════ HIT AREAS (Apple HIG: every control ≥ 44 × 44 pt) ═════════════
    Small visuals keep their size; an invisible ::after grows the tap target to at least 44 × 44. */
@@ -941,11 +953,12 @@ svg.cmp-ic :is(path,circle,rect){vector-effect:non-scaling-stroke;stroke-width:v
   <section class="screen on" id="s-start" aria-label="Start with one word">
     <div class="glass" aria-hidden="true"><div class="pane"></div><svg class="rim"><path/></svg></div>
     <div class="picker">
-      <label class="entry"><span class="bar" aria-hidden="true"></span><span class="sr">Type a word, or scroll for suggested bowls</span><input id="kw" autocomplete="off" spellcheck="false" placeholder="Scroll for suggested bowls" maxlength="18"></label>
+      <label class="entry"><span class="bar" aria-hidden="true"></span><span class="sr">Type how you feel or what you need</span><input id="kw" autocomplete="off" spellcheck="false" placeholder="start with keyword" maxlength="18"></label>
       <div class="sugs" id="sugs"><ul></ul></div>
     </div>
+    <div class="picked" aria-live="polite"><p class="pk-cap">Picked for</p><p class="pk-word" id="pk-word"></p><p class="pk-sub">Bowls chosen around how you feel and what you need</p><button class="pk-change" type="button" id="pk-change">Change word</button></div>
+    <div class="opts" id="opts" role="list" aria-label="Suggested bowls"></div>
     <div class="pool" aria-live="polite"><svg class="p1"><path/></svg><svg class="p2"><path/></svg><svg class="p3"><path/></svg><span class="lbl">Finding your bowl…</span></div>
-    <button class="explore-hint" type="button" data-go="discover">Drag around to see what others are ordering</button>
     <div class="tiphost sg-host" style="position:absolute;left:var(--m);bottom:calc(var(--m) + 2.5px)">
       <button class="sg cream" id="sg-start" style="position:relative" aria-label="Discover what others are ordering (something new)" aria-describedby="sg-tip"><img class="mark" src="assets/sweetie-mark-cream.png" alt=""><span class="b new on" aria-hidden="true"></span></button>
       <div class="tip up left rich" role="tooltip" id="sg-tip"><h4>Trending near you</h4><p>Pre-workout bowls — 12 orders today.</p><button class="act" data-go="discover">Explore</button></div>
@@ -1294,7 +1307,9 @@ const PRESETS={
 const KEYWORDS=['Energetic','Pre-workout','Fresh','Refreshing','Comforting','Citrusy','High protein','Balanced','Clean','Light','Cozy','Warm','Crunchy','Spicy','Tangy','Salty','Yummy','Home','Chicken'];
 function presetFor(word){
   const w=(word||'').toLowerCase();
-  if(/workout|protein|energ|chicken|power|strong|gym/.test(w)) return 'protein';
+  if(/workout|protein|energ|chicken|power|strong|gym|tired|sleepy|exhaust|low|focus|busy/.test(w)) return 'protein';
+  if(/sad|stress|anxious|cold|sick|rainy|hungover|lonely/.test(w)) return 'comfort';
+  if(/hot|summer|bloat|heavy|detox/.test(w)) return 'light';
   if(/comfort|cozy|warm|home|yummy|salty|hearty|hungry/.test(w)) return 'comfort';
   if(/light|clean|balanc|calm|lean/.test(w)) return 'light';
   return 'fresh';
@@ -1317,7 +1332,7 @@ function go(screen,{push=true}={}){
   if(push&&cur) hist.push(cur);
   closeSheet();
   $$('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+screen));
-  app.dataset.screen=screen; $('#s-discover').classList.toggle('ambient',screen==='start');
+  app.dataset.screen=screen;
   $$('.flowbar [data-flow]').forEach(b=>b.setAttribute('aria-current',b.dataset.flow===screen));
   $('#notes').innerHTML=NOTES[screen];
   ENTER[screen]&&ENTER[screen](cur);
@@ -1410,7 +1425,7 @@ sugs.addEventListener('pointermove',e=>{ if(!sDrag) return; const dy=(e.clientY-
     kCur=kTgt=x; } });
 const sEnd=e=>{ if(!sDrag) return; const moved=sDrag.moved; sDrag=null; sugs.classList.remove('dragging');
   if(moved) kSnap(kCur+kVel*220); // coast in the flick direction, then settle on a word
-  else { const b=e.target.closest('li button'); if(b) pickWord(b.textContent); } };
+  else { const b=e.target.closest('li button'); if(b){ pickWord(b.textContent); openSuggest(b.textContent); } } };
 sugs.addEventListener('pointerup',sEnd); sugs.addEventListener('pointercancel',()=>{ if(sDrag){sDrag=null;sugs.classList.remove('dragging');kSnap(kCur);} });
 sugs.addEventListener('wheel',e=>{ e.preventDefault(); kTgt=clamp(kTgt+e.deltaY*.5,-30,maxOff()+30); kRun();
   clearTimeout(kWheel); kWheel=setTimeout(()=>kSnap(kTgt),120); },{passive:false});
@@ -1456,17 +1471,36 @@ async function runPool(screenEl,label='Finding your bowl…'){
   await poolSettle(pool,'Bowl ready');
 }
 let busy=false;
-async function startNext(){
-  if(busy) return; busy=true;
+/* one word → six bowls around it */
+const OPTNAMES={fresh:[['Citrus Crunch','Crisp and citrusy'],['Garden Reset','Fresh and green']],protein:[['Power Greens','High protein'],['Post-workout','Refuel and recover']],
+  comfort:[['Warm Harvest','Warm and filling'],['Cozy Rice','Soft and grounding']],light:[['Salmon Glow','Light and clean'],['Clean Greens','Bright and lean']]};
+const RING=[[605,186],[360,322],[850,322],[360,580],[850,580],[605,716]], STAGE_C=[605,450];
+const PHOTO={fresh:'bowl-fresh',protein:'bowl-postworkout',comfort:'bowl-comfort',light:'bowl-salmon'};
+function openSuggest(word){
+  const S=$('#s-start'), main=presetFor(word), keys=[main,...['fresh','protein','comfort','light'].filter(k=>k!==main)];
+  const W=cap(word.replace(/\s*bowl$/i,'')), own=KEYWORDS.some(k=>k.toLowerCase()===W.toLowerCase()); // a menu word (Energetic, Cozy…) can name a bowl; a feeling (tired) only picks them
+  const list=own?[[W,PRESETS[main].tagline,main]]:[];
+  for(let n=0;list.length<6;n++){ const k=keys[n%keys.length], nm=OPTNAMES[k][Math.floor(n/keys.length)%2]; if(!list.some(x=>x[0]===nm[0])) list.push([nm[0],nm[1],k]); }
+  $('#pk-word').textContent='“'+word.toLowerCase()+'”';
+  $('#opts').innerHTML=list.map(([nm,tag,k],i)=>{ const [x,y]=RING[i];
+    return `<button class="opt" type="button" role="listitem" data-name="${nm}" data-k="${k}" style="left:${x}px;top:${y}px;--i:${i};--dx:${STAGE_C[0]-x}px;--dy:${STAGE_C[1]-y}px"><svg viewBox="0 0 240 220" aria-hidden="true"><path d="${HX}"/></svg><img src="assets/${PHOTO[k]}.webp" alt=""><b>${nm} Bowl</b><small>${tag}</small></button>`; }).join('');
+  kw.blur(); requestAnimationFrame(()=>requestAnimationFrame(()=>S.classList.add('suggest')));
+}
+function closeSuggest(){ const S=$('#s-start'); S.classList.remove('suggest','choosing'); }
+$('#pk-change').onclick=()=>{ closeSuggest(); kw.value=''; renderSugs(); setTimeout(()=>kw.focus({preventScroll:true}),500); };
+$('#opts').addEventListener('click',async e=>{ const o=e.target.closest('.opt'); if(!o||busy) return; busy=true; const S=$('#s-start');
+  o.classList.add('chosen'); S.classList.add('choosing'); await wait(700);
+  await runPool(S); buildBowl(o.dataset.name,o.dataset.k); go('builder');
+  setTimeout(()=>{ S.classList.remove('loading'); closeSuggest(); busy=false; },900); });
+function startNext(){
+  if(busy) return;
   const word=kw.value.trim()||sugList[clamp(Math.round(kCur/SLOT),0,sugList.length-1)]||'Fresh'; // typed word, else the suggestion scrolled to the top
-  kw.blur(); await runPool($('#s-start'));
-  buildBowl(word); go('builder');
-  setTimeout(()=>{$('#s-start').classList.remove('loading');busy=false;},900);
+  openSuggest(word);
 }
 $('#next').onclick=startNext;
 $('#sg-start').onclick=()=>go('discover');
 const ENTER={};
-ENTER.start=()=>{ setTimeout(()=>kw.focus({preventScroll:true}),400); };
+ENTER.start=()=>{ closeSuggest(); setTimeout(()=>kw.focus({preventScroll:true}),400); };
 
 /* ═════════════ 02 · DISCOVER (drag the honeycomb) ═════════════ */
 const field=$('#field'), disc=$('#s-discover');
@@ -1540,7 +1574,6 @@ let keepPan=false;
 ENTER.discover=()=>{ if(!keepPan) pan={x:0,y:0}; keepPan=false; paintField(); };
 // back on Start: the honeycomb eases home behind the glass
 { const prevStart=ENTER.start; ENTER.start=(...a)=>{ prevStart&&prevStart(...a); cancelAnimationFrame(raf); if(pan.x||pan.y){ field.style.transition='transform .9s var(--ease),filter .9s var(--ease),opacity .9s var(--ease)'; pan={x:0,y:0}; paintField(); setTimeout(()=>field.style.transition='',950);} }; }
-$('#s-discover').classList.toggle('ambient',app.dataset.screen==='start');
 paintField();
 
 /* ═════════════ WK04 slider engine ═════════════ */
@@ -1585,8 +1618,8 @@ function serenebar(host,name,value,opts={}){
 
 /* ═════════════ 03 · BOWL BUILDER ═════════════ */
 const R=$('#builder-r');
-function buildBowl(word){
-  const key=presetFor(word), P=PRESETS[key];
+function buildBowl(word,k){
+  const key=k&&PRESETS[k]?k:presetFor(word), P=PRESETS[key];
   state.keyword=word; state.preset=key; state.built=true;
   const swap=x=>SOLD.has(x[0])?(state.swapped=x[0],{name:'Chicken',v:x[1]}):{name:x[0],v:x[1]}; state.swapped=null;
   state.bowl={bases:P.bases.map(swap),toppings:P.toppings.map(swap),dressings:P.dressings.map(swap)};
