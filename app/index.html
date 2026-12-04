@@ -223,18 +223,17 @@ body.tablet input,body.tablet textarea{-webkit-user-select:text;user-select:text
 .pk-change::after{content:"";position:absolute;inset:-6px -2px}
 .pk-change:active{background:var(--cream-100)}
 .opts{position:absolute;inset:0;pointer-events:none}
-.opt{position:absolute;width:220px;height:204px;margin:-102px 0 0 -110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;
+.opt{position:absolute;width:256px;height:256px;margin:-128px 0 0 -128px;display:grid;place-items:center;
   opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3);pointer-events:none;
   transition:transform .8s var(--ease) calc(var(--i) * 60ms),opacity .5s var(--ease) calc(var(--i) * 60ms),filter .45s var(--snap)}
 #s-start.suggest .opt{opacity:1;transform:none;pointer-events:auto}
-.opt svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(var(--elev-2));transition:transform .6s var(--ease)}
-.opt svg path{fill:var(--cream-100);transition:fill .6s var(--ease)}
-.opt img{position:relative;width:76px;height:76px;object-fit:contain;margin-bottom:4px}
-.opt b{position:relative;font-weight:400;font-size:var(--t-body);line-height:22px;letter-spacing:var(--tr-body);color:var(--green-950);max-width:170px}
-.opt small{position:relative;font-size:var(--t-caption);line-height:17px;color:var(--text-3,#595959);transition:color .6s var(--ease)}
+#s-start.suggest .opt.far{opacity:.55;filter:blur(9px);pointer-events:none;transition-delay:calc(var(--i) * 40ms + .35s)}
+.opt svg{position:absolute;left:8px;top:18px;width:240px;height:220px;filter:drop-shadow(var(--elev-2));transition:transform .7s var(--ease)}
+.opt svg path{fill:var(--cream-100);transition:fill .7s var(--ease)}
+.opt span{position:relative;font-size:var(--t-body-l);letter-spacing:var(--tr-body-l);color:var(--green-950);transition:color .7s var(--ease)}
 .opt:hover svg{transform:scale(1.04)}
-.opt.chosen svg path{fill:var(--green-950)} .opt.chosen b,.opt.chosen small{color:var(--cream-100)} .opt.chosen svg{transform:scale(1.06)}
-#s-start.choosing .opt:not(.chosen){opacity:.25;filter:blur(6px)}
+.opt.chosen svg path{fill:var(--green-950)} .opt.chosen span{color:var(--cream-100)} .opt.chosen svg{transform:scale(1.08)}
+#s-start.choosing .opt:not(.chosen){opacity:.25!important;filter:blur(6px)!important}
 .glass{position:absolute;left:288px;top:153px;width:633px;height:593px}
 .glass .pane{display:none}
 .glass svg.rim{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(var(--elev-2))}
@@ -1474,7 +1473,8 @@ let busy=false;
 /* one word → six bowls around it */
 const OPTNAMES={fresh:[['Citrus Crunch','Crisp and citrusy'],['Garden Reset','Fresh and green']],protein:[['Power Greens','High protein'],['Post-workout','Refuel and recover']],
   comfort:[['Warm Harvest','Warm and filling'],['Cozy Rice','Soft and grounding']],light:[['Salmon Glow','Light and clean'],['Clean Greens','Bright and lean']]};
-const RING=[[605,186],[360,322],[850,322],[360,580],[850,580],[605,716]], STAGE_C=[605,450];
+const RING=[[605,157],[333,306],[877,306],[333,604],[877,604],[605,753]], STAGE_C=[605,457]; // Discover's inner ring
+const OUTER=[[61,157],[61,455],[61,753],[1149,157],[1149,455],[1149,753],[333,8],[877,8],[333,902],[877,902]]; // Discover's outer cells, shown blurred
 const PHOTO={fresh:'bowl-fresh',protein:'bowl-postworkout',comfort:'bowl-comfort',light:'bowl-salmon'};
 function openSuggest(word){
   const S=$('#s-start'), main=presetFor(word), keys=[main,...['fresh','protein','comfort','light'].filter(k=>k!==main)];
@@ -1482,13 +1482,15 @@ function openSuggest(word){
   const list=own?[[W,PRESETS[main].tagline,main]]:[];
   for(let n=0;list.length<6;n++){ const k=keys[n%keys.length], nm=OPTNAMES[k][Math.floor(n/keys.length)%2]; if(!list.some(x=>x[0]===nm[0])) list.push([nm[0],nm[1],k]); }
   $('#pk-word').textContent='“'+word.toLowerCase()+'”';
-  $('#opts').innerHTML=list.map(([nm,tag,k],i)=>{ const [x,y]=RING[i];
-    return `<button class="opt" type="button" role="listitem" data-name="${nm}" data-k="${k}" style="left:${x}px;top:${y}px;--i:${i};--dx:${STAGE_C[0]-x}px;--dy:${STAGE_C[1]-y}px"><svg viewBox="0 0 240 220" aria-hidden="true"><path d="${HX}"/></svg><img src="assets/${PHOTO[k]}.webp" alt=""><b>${nm} Bowl</b><small>${tag}</small></button>`; }).join('');
+  const hex=(x,y,i,cls,label,data)=>`<button class="opt${cls}" type="button" ${data} style="left:${x}px;top:${y}px;--i:${i};--dx:${STAGE_C[0]-x}px;--dy:${STAGE_C[1]-y}px"><svg viewBox="0 0 240 220" aria-hidden="true"><path d="${HX}"/></svg><span>${label}</span></button>`;
+  const others=KEYWORDS.filter(k=>k.toLowerCase()!==word.toLowerCase());
+  $('#opts').innerHTML=list.map(([nm,tag,k],i)=>hex(RING[i][0],RING[i][1],i,'',nm,`role="listitem" data-name="${nm}" data-k="${k}" aria-label="${nm} bowl, ${tag}"`)).join('')
+    +OUTER.map(([x,y],i)=>hex(x,y,i,' far',others[i%others.length],'tabindex="-1" aria-hidden="true"')).join('');
   kw.blur(); requestAnimationFrame(()=>requestAnimationFrame(()=>S.classList.add('suggest')));
 }
 function closeSuggest(){ const S=$('#s-start'); S.classList.remove('suggest','choosing'); }
 $('#pk-change').onclick=()=>{ closeSuggest(); kw.value=''; renderSugs(); setTimeout(()=>kw.focus({preventScroll:true}),500); };
-$('#opts').addEventListener('click',async e=>{ const o=e.target.closest('.opt'); if(!o||busy) return; busy=true; const S=$('#s-start');
+$('#opts').addEventListener('click',async e=>{ const o=e.target.closest('.opt:not(.far)'); if(!o||busy) return; busy=true; const S=$('#s-start');
   o.classList.add('chosen'); S.classList.add('choosing'); await wait(700);
   await runPool(S); buildBowl(o.dataset.name,o.dataset.k); go('builder');
   setTimeout(()=>{ S.classList.remove('loading'); closeSuggest(); busy=false; },900); });
