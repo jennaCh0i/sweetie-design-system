@@ -210,12 +210,16 @@ body.tablet input,body.tablet textarea{-webkit-user-select:text;user-select:text
 /* ═════════════ 01 · START WITH ONE WORD ═════════════ */
 #s-start{background:var(--glow)}
 /* ── one word → six bowls: the glass zooms out and settles in the middle, and bowls picked for that word open around it ── */
-.glass{transform-origin:316.5px 296.5px;transition:transform .9s var(--ease)}
-#s-start .picker,#s-start .next{transition:opacity .5s var(--ease),filter .5s var(--ease),transform .27s var(--snap)}
-#s-start.suggest .glass{transform:scale(.44)}
-#s-start.suggest .picker,#s-start.suggest .next{opacity:0;filter:blur(6px);pointer-events:none}
-.picked{position:absolute;left:485px;top:352px;width:240px;height:196px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
-#s-start.suggest .picked{opacity:1;pointer-events:auto;transition-delay:.35s}
+/* zoom out: the glass and the word inside it shrink together toward the middle, ease in gently, land with a small settle
+   (overshoot to 42%, back to 44%), then “Picked for” grows in. Going back reverses it. */
+#s-start .glass.glass{transform-origin:316.5px 296.5px;transition:transform 1.1s cubic-bezier(.55,0,.2,1.12),opacity .8s var(--ease),filter .8s var(--ease)}
+#s-start .next{transition:opacity .5s var(--ease),filter .5s var(--ease),transform .27s var(--snap)}
+#s-start .picker.picker{transform-origin:236.5px 37.5px;transition:opacity .55s var(--ease) .1s,filter .55s var(--ease) .1s,transform 1.1s cubic-bezier(.55,0,.2,1.12)} /* origin = the glass centre */
+#s-start.suggest .glass.glass{transform:scale(.44)}
+#s-start.suggest .picker.picker{opacity:0;filter:blur(4px);transform:scale(.44);pointer-events:none}
+#s-start.suggest .next{opacity:0;filter:blur(6px);pointer-events:none}
+.picked{position:absolute;left:485px;top:352px;width:240px;height:196px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;transform:scale(.92);filter:blur(4px);pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease),filter .3s var(--ease)!important}
+#s-start.suggest .picked.picked{opacity:1;transform:none;filter:none;pointer-events:auto;transition:opacity .6s var(--ease) .55s,transform .8s cubic-bezier(.3,1.18,.4,1) .55s,filter .6s var(--ease) .55s!important}
 .pk-cap{font-size:var(--t-caption);letter-spacing:.06em;text-transform:uppercase;color:var(--cream-100);opacity:.85}
 .pk-word{margin:4px 0 6px;font-size:var(--t-heading);line-height:32px;letter-spacing:var(--tr-heading);color:var(--white);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pk-sub{font-size:var(--t-caption);line-height:17px;color:var(--cream-100);opacity:.85;max-width:190px}
