@@ -208,7 +208,18 @@ body.tablet input,body.tablet textarea{-webkit-user-select:text;user-select:text
 .expand[aria-pressed=true] g path{fill:var(--green-950)}
 
 /* ═════════════ 01 · START WITH ONE WORD ═════════════ */
-#s-start{background:var(--glow)}
+#s-start{background:transparent;z-index:2;pointer-events:none} /* Start floats over Discover: only its own controls take touches */
+#s-start :is(.glass,.picker,.next,.tiphost,.explore-hint){pointer-events:auto}
+/* Start + Discover, one place: on Start the Discover honeycomb waits behind the glass, blurred and drifting.
+   Drag the background (or tap a blurred hexagon) and it comes into focus as Discover; the sweetie button brings Start back. */
+#s-discover.ambient{opacity:1;visibility:visible;filter:none;z-index:1}
+#s-discover .field{transition:filter .9s var(--ease),opacity .9s var(--ease)}
+#s-discover.ambient .field{filter:blur(8px);opacity:.5;animation:amb 22s ease-in-out infinite}
+@keyframes amb{0%,100%{translate:0 0}33%{translate:-26px 14px}66%{translate:20px -12px}}
+#s-discover .disc-title,#s-discover>.tiphost{transition:opacity .6s var(--ease)}
+#s-discover.ambient .disc-title,#s-discover.ambient>.tiphost{opacity:0!important;pointer-events:none}
+.explore-hint{position:absolute;left:50%;bottom:calc(var(--m) + 14px);transform:translateX(-50%);font-size:var(--t-body-s);letter-spacing:var(--tr-body);color:var(--cream-100);opacity:.85;white-space:nowrap;background:none;border:0;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#s-discover.ambient .field{animation:none}}
 .glass{position:absolute;left:288px;top:153px;width:633px;height:593px}
 .glass .pane{display:none}
 .glass svg.rim{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(var(--elev-2))}
@@ -224,8 +235,7 @@ body.tablet input,body.tablet textarea{-webkit-user-select:text;user-select:text
 .entry input::placeholder{color:var(--cream-100);opacity:.85;font-size:var(--t-body-l);letter-spacing:var(--tr-body)}
 /* empty and not typing: the hint sits centred over the suggestions, no cursor; tap to type and the cursor comes back */
 .entry:has(input:placeholder-shown) input{text-align:center}
-.entry:has(input:placeholder-shown):not(:focus-within) .bar{display:none}
-.entry input:focus::placeholder{opacity:0}
+.entry:has(input:placeholder-shown) .bar{display:none} /* the cursor appears once you type */
 /* keyword carousel: no clipping box — each word fades, blurs and scales by its distance from the first slot */
 .sugs{position:relative;height:239px;margin-top:20px;touch-action:none;cursor:grab}
 .sugs.dragging{cursor:grabbing}
@@ -935,6 +945,7 @@ svg.cmp-ic :is(path,circle,rect){vector-effect:non-scaling-stroke;stroke-width:v
       <div class="sugs" id="sugs"><ul></ul></div>
     </div>
     <div class="pool" aria-live="polite"><svg class="p1"><path/></svg><svg class="p2"><path/></svg><svg class="p3"><path/></svg><span class="lbl">Finding your bowl…</span></div>
+    <button class="explore-hint" type="button" data-go="discover">Drag around to see what others are ordering</button>
     <div class="tiphost sg-host" style="position:absolute;left:var(--m);bottom:calc(var(--m) + 2.5px)">
       <button class="sg cream" id="sg-start" style="position:relative" aria-label="Discover what others are ordering (something new)" aria-describedby="sg-tip"><img class="mark" src="assets/sweetie-mark-cream.png" alt=""><span class="b new on" aria-hidden="true"></span></button>
       <div class="tip up left rich" role="tooltip" id="sg-tip"><h4>Trending near you</h4><p>Pre-workout bowls — 12 orders today.</p><button class="act" data-go="discover">Explore</button></div>
@@ -1306,7 +1317,7 @@ function go(screen,{push=true}={}){
   if(push&&cur) hist.push(cur);
   closeSheet();
   $$('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+screen));
-  app.dataset.screen=screen;
+  app.dataset.screen=screen; $('#s-discover').classList.toggle('ambient',screen==='start');
   $$('.flowbar [data-flow]').forEach(b=>b.setAttribute('aria-current',b.dataset.flow===screen));
   $('#notes').innerHTML=NOTES[screen];
   ENTER[screen]&&ENTER[screen](cur);
@@ -1500,18 +1511,19 @@ function paintField(){
 }
 disc.addEventListener('pointerdown',e=>{
   if(e.target.closest('.tiphost')) return;
-  cancelAnimationFrame(raf); dDrag={x:e.clientX,y:e.clientY,px:pan.x,py:pan.y,t:performance.now(),moved:false,id:e.pointerId,lx:e.clientX,ly:e.clientY};
+  cancelAnimationFrame(raf); dDrag={x:e.clientX,y:e.clientY,px:pan.x,py:pan.y,t:performance.now(),moved:false,id:e.pointerId,lx:e.clientX,ly:e.clientY,amb:disc.classList.contains('ambient')};
 });
 disc.addEventListener('pointermove',e=>{
   if(!dDrag) return; const dx=(e.clientX-dDrag.x)/SCALE, dy=(e.clientY-dDrag.y)/SCALE;
-  if(!dDrag.moved&&Math.hypot(dx,dy)>6){dDrag.moved=true;disc.classList.add('grabbing');disc.setPointerCapture(dDrag.id);}
+  if(!dDrag.moved&&Math.hypot(dx,dy)>6){dDrag.moved=true;disc.classList.add('grabbing');disc.setPointerCapture(dDrag.id); if(dDrag.amb){ keepPan=true; go('discover'); }}
   if(dDrag.moved){ const now=performance.now(), dt=Math.max(1,now-dDrag.t);
     vel={x:(e.clientX-dDrag.lx)/SCALE/dt*16,y:(e.clientY-dDrag.ly)/SCALE/dt*16}; dDrag.t=now; dDrag.lx=e.clientX; dDrag.ly=e.clientY;
     pan={x:clamp(dDrag.px+dx,-1100,1100),y:clamp(dDrag.py+dy,-700,700)}; paintField(); }
 });
 disc.addEventListener('pointerup',e=>{
-  if(!dDrag) return; const moved=dDrag.moved; dDrag=null; disc.classList.remove('grabbing');
+  if(!dDrag) return; const moved=dDrag.moved, dDrag_amb=dDrag.amb; dDrag=null; disc.classList.remove('grabbing');
   if(moved){ const step=()=>{vel.x*=.93;vel.y*=.93; pan={x:clamp(pan.x+vel.x,-1100,1100),y:clamp(pan.y+vel.y,-700,700)}; paintField(); if(Math.hypot(vel.x,vel.y)>.3) raf=requestAnimationFrame(step);}; raf=requestAnimationFrame(step); }
+  else if(dDrag_amb) go('discover'); // a tap on the blurred background just brings Discover into focus
   else { const h=e.target.closest('.khex'); if(h) pickHex(h); }
 });
 disc.addEventListener('pointercancel',()=>{dDrag=null;disc.classList.remove('grabbing')});
@@ -1524,7 +1536,11 @@ async function pickHex(h){
   buildBowl(cap(h.dataset.word)); go('builder');
   setTimeout(()=>{disc.classList.remove('loading','picking'); h.classList.remove('sel'); busy=false;},900);
 }
-ENTER.discover=()=>{ pan={x:0,y:0}; paintField(); };
+let keepPan=false;
+ENTER.discover=()=>{ if(!keepPan) pan={x:0,y:0}; keepPan=false; paintField(); };
+// back on Start: the honeycomb eases home behind the glass
+{ const prevStart=ENTER.start; ENTER.start=(...a)=>{ prevStart&&prevStart(...a); cancelAnimationFrame(raf); if(pan.x||pan.y){ field.style.transition='transform .9s var(--ease),filter .9s var(--ease),opacity .9s var(--ease)'; pan={x:0,y:0}; paintField(); setTimeout(()=>field.style.transition='',950);} }; }
+$('#s-discover').classList.toggle('ambient',app.dataset.screen==='start');
 paintField();
 
 /* ═════════════ WK04 slider engine ═════════════ */
