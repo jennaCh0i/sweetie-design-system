@@ -247,10 +247,11 @@ body.tablet input,body.tablet textarea{-webkit-user-select:text;user-select:text
 .word-side.l{left:106px}.word-side.r{left:950px}
 .picker{position:absolute;left:300px;top:412px;width:610px;transition:opacity .8s var(--ease),filter .8s var(--ease)}
 .entry{position:relative;height:72px;display:flex;align-items:center;gap:20px}
-.entry .bar{display:none;width:5px;height:65px;border-radius:var(--r-xs);background:var(--cream-100);animation:blink 1.1s steps(1) infinite}
+.entry .bar{position:absolute;top:3.5px;left:var(--bar-x,0px);width:5px;height:65px;border-radius:var(--r-xs);background:var(--cream-100);animation:blink 1.1s steps(1) infinite}
 .entry:focus-within .bar{animation-duration:.9s}
 @keyframes blink{50%{opacity:0}}
-.entry input{flex:1;min-width:0;height:72px;border:0;background:transparent;outline:none;font-size:var(--t-display);font-weight:400;letter-spacing:var(--tr-display);color:var(--cream-100);caret-color:var(--cream-100);text-align:center} /* centred like the suggestions; the real cursor sits with the text */
+.entry input{flex:1;min-width:0;height:72px;border:0;background:transparent;outline:none;font-size:var(--t-display);font-weight:400;letter-spacing:var(--tr-display);color:var(--cream-100);caret-color:transparent;text-align:center} /* centred like the suggestions; the thick cursor is placed just before the text */
+.entry .mirror{position:absolute;visibility:hidden;white-space:pre;font-weight:400;letter-spacing:var(--tr-display);pointer-events:none}
 .entry input::placeholder{color:var(--cream-100);opacity:.9;font-size:54px;letter-spacing:var(--tr-display)} /* the question: nearly the size of what you type, softer */
 /* keyword carousel: no clipping box — each word fades, blurs and scales by its distance from the first slot */
 .sugs{position:relative;height:239px;margin-top:20px;touch-action:none;cursor:grab}
@@ -937,7 +938,7 @@ svg.cmp-ic :is(path,circle,rect){vector-effect:non-scaling-stroke;stroke-width:v
   <section class="screen on" id="s-start" aria-label="Start with one word">
     <div class="glass" aria-hidden="true"><div class="pane"></div><svg class="rim"><path/></svg></div>
     <div class="picker">
-      <label class="entry"><span class="bar" aria-hidden="true"></span><span class="sr">Type how you feel or what you need</span><input id="kw" autocomplete="off" spellcheck="false" placeholder="What are you craving?" maxlength="18"></label>
+      <label class="entry"><span class="bar" aria-hidden="true"></span><span class="mirror" aria-hidden="true"></span><span class="sr">Type how you feel or what you need</span><input id="kw" autocomplete="off" spellcheck="false" placeholder="What are you craving?" maxlength="18"></label>
       <div class="sugs" id="sugs"><ul></ul></div>
     </div>
     <div class="picked" aria-live="polite"><p class="pk-cap">Picked for</p><p class="pk-word" id="pk-word"></p><button class="pk-change" type="button" id="pk-change">Change word</button></div>
@@ -1354,7 +1355,11 @@ const kw=$('#kw'), sugs=$('#sugs'), ul=$('ul',sugs);
 let sugList=KEYWORDS.slice();
 // smooth carousel: kCur eases toward kTgt every frame; drags follow the finger, flicks coast, then it snaps to a word
 const SLOT=80; let kCur=0, kTgt=0, kVel=0, sugRaf=null, kWheel=null;
-function renderSugs(){
+// the thick cursor sits 20 px before the centred text (the question, or what you've typed)
+function placeBar(){ const e=kw.closest('.entry'), m=$('.mirror',e), typed=!!kw.value;
+  m.style.fontSize=typed?getComputedStyle(kw).fontSize:'54px'; m.textContent=typed?kw.value:kw.placeholder;
+  e.style.setProperty('--bar-x',Math.max(0,(e.clientWidth-m.offsetWidth)/2-25)+'px'); }
+function renderSugs(){ placeBar();
   const q=kw.value.trim().toLowerCase();
   sugList=q?KEYWORDS.filter(k=>k.toLowerCase().startsWith(q)&&k.toLowerCase()!==q).concat(KEYWORDS.filter(k=>!k.toLowerCase().startsWith(q)&&k.toLowerCase().includes(q))):KEYWORDS.slice();
   if(!sugList.length) sugList=KEYWORDS.slice(0,3);
@@ -1394,7 +1399,7 @@ sugs.addEventListener('pointerup',sEnd); sugs.addEventListener('pointercancel',(
 sugs.addEventListener('wheel',e=>{ e.preventDefault(); kTgt=clamp(kTgt+e.deltaY*.5,-30,maxOff()+30); kRun();
   clearTimeout(kWheel); kWheel=setTimeout(()=>kSnap(kTgt),120); },{passive:false});
 function pickWord(w){ kw.value=w; renderSugs(); kw.focus({preventScroll:true}); }
-kw.addEventListener('input',renderSugs);
+kw.addEventListener('input',renderSugs); document.fonts&&document.fonts.ready.then(placeBar);
 kw.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();startNext();} if(e.key==='ArrowDown'&&sugList[0]){e.preventDefault();pickWord(sugList[0]);}});
 renderSugs();
 // smooth hand-off: the morph eases from wherever it is to the hexagon while the sage fill and the label cross-fade
