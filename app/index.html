@@ -302,7 +302,7 @@ body.tablet input,body.tablet textarea{-webkit-user-select:text;user-select:text
 .cmp-label{font-size:var(--t-cap);letter-spacing:var(--tr-cap);color:var(--green-950);transition:opacity .4s var(--snap)}
 .cmp-hint{margin-left:auto;font-size:var(--t-cap);letter-spacing:var(--tr-cap);color:var(--text-3);transition:opacity .4s var(--snap)}
 .cmp-top:has(.reply.show) .cmp-label,.cmp-top:has(.reply.show) .cmp-hint{opacity:0}
-#b-cmp{position:absolute;left:var(--m);right:var(--m);bottom:calc(var(--m) - 5px)} /* the input itself (not its frame) sits on the 40 px line, level with Add to bag */
+#b-cmp{position:absolute;left:var(--m);right:calc(var(--m) + 276px);bottom:calc(var(--m) - 5px);z-index:5;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:var(--hair),var(--elev-2)} /* floats over both panels, across the page; the input sits on the 40 px line, level with Add to bag */
 .prompt input{flex:1;min-width:0;height:100%;border:0;background:transparent;outline:none;font-size:var(--t-body);letter-spacing:var(--tr-body);caret-color:var(--green-700)}
 .prompt input::placeholder{color:var(--text-4)}
 .send{flex:none;width:var(--h-md);height:var(--h-md);border-radius:50%;background:var(--green-950);display:grid;place-items:center;color:var(--cream-100);transition:transform 0.27s var(--snap),opacity 0.27s}
@@ -313,7 +313,8 @@ body.tablet input,body.tablet textarea{-webkit-user-select:text;user-select:text
 .reply:not(.show){pointer-events:none}
 #s-builder .right{position:absolute;left:690px;right:0;top:75px;bottom:0;overflow-y:auto;overflow-x:hidden;padding:var(--m) var(--m) 136px;scrollbar-width:thin;scrollbar-color:var(--n-300) transparent}
 #s-builder .b-foot{position:absolute;left:691px;right:0;bottom:0;padding:var(--s-6) var(--m) var(--m);background:linear-gradient(rgba(245,243,232,0),var(--cream-100) 36%);z-index:3}
-#s-builder .b-foot .bt{width:100%}
+#s-builder .b-foot{display:flex;justify-content:flex-end}
+#s-builder .b-foot .bt{width:260px} /* compact, beside the floating composer */
 #s-builder .right::-webkit-scrollbar{width:5px}#s-builder .right::-webkit-scrollbar-thumb{background:var(--n-300);border-radius:var(--r-xs)}
 .grp+.grp{margin-top:var(--s-6)}
 .grp-head{display:flex;justify-content:space-between;padding:0 0 var(--s-3);font-size:var(--t-cap);letter-spacing:.06em;text-transform:uppercase;color:var(--n-600);font-variant-numeric:tabular-nums}
@@ -954,11 +955,11 @@ svg.cmp-ic :is(path,circle,rect){vector-effect:non-scaling-stroke;stroke-width:v
       <p class="b-meta" id="b-meta"></p>
       <p class="b-desc" id="b-desc"></p>
       <div class="photo" id="photo"><img id="b-img" alt=""></div>
-      <div class="composer" id="b-cmp"><div class="cmp-top"><svg class="cmp-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.5 5.5 1.9-5.5 1.9L12 18l-1.9-5.6-5.5-1.9 5.5-1.9z"/><path d="M18.6 16.2l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/></svg><span class="cmp-label">Adjust with words</span><span class="cmp-hint">“more avocado, no onion”</span><p class="reply" id="reply" aria-live="polite"></p></div>
-      <form class="prompt" id="adjust"><input id="adjust-in" placeholder="Type here to adjust the bowl" autocomplete="off" aria-label="Describe how you’d like to adjust it"><button class="send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></form></div>
     </div>
     <div class="right" id="builder-r"></div>
     <div class="b-foot"><button class="bt" type="button" data-tone="serene" data-level="1" data-kind="tx" id="order"><span class="bt-label">Add to bag</span></button></div>
+    <div class="composer" id="b-cmp"><div class="cmp-top"><svg class="cmp-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.5 5.5 1.9-5.5 1.9L12 18l-1.9-5.6-5.5-1.9 5.5-1.9z"/><path d="M18.6 16.2l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/></svg><span class="cmp-label">Adjust with words</span><span class="cmp-hint">“more avocado, no onion”</span><p class="reply" id="reply" aria-live="polite"></p></div>
+      <form class="prompt" id="adjust"><input id="adjust-in" placeholder="Type here to adjust the bowl" autocomplete="off" aria-label="Describe how you’d like to adjust it"><button class="send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></form></div>
   </section>
 
   <!-- ═════════════ 04 CHAT ═════════════ -->
