@@ -214,7 +214,7 @@ body.tablet input,body.tablet textarea{-webkit-user-select:text;user-select:text
    (overshoot to 42%, back to 44%), then “Picked for” grows in. Going back reverses it. */
 #s-start .glass.glass{transform-origin:316.5px 296.5px;transition:transform 1.1s cubic-bezier(.55,0,.2,1.12),opacity .8s var(--ease),filter .8s var(--ease)}
 #s-start .next{transition:opacity .5s var(--ease),filter .5s var(--ease),transform .27s var(--snap)}
-#s-start .picker.picker{transform-origin:236.5px 37.5px;transition:opacity .55s var(--ease) .1s,filter .55s var(--ease) .1s,transform 1.1s cubic-bezier(.55,0,.2,1.12)} /* origin = the glass centre */
+#s-start .picker.picker{transform-origin:264.5px 37.5px;transition:opacity .55s var(--ease) .1s,filter .55s var(--ease) .1s,transform 1.1s cubic-bezier(.55,0,.2,1.12)} /* origin = the glass centre */
 #s-start.suggest .glass.glass{transform:scale(.44)}
 #s-start.suggest .picker.picker{opacity:0;filter:blur(4px);transform:scale(.44);pointer-events:none}
 #s-start.suggest .next{opacity:0;filter:blur(6px);pointer-events:none}
@@ -245,13 +245,13 @@ body.tablet input,body.tablet textarea{-webkit-user-select:text;user-select:text
 .glass svg.rim path{fill:url(#glassfill);stroke:rgba(255,255,255,.55);stroke-width:1}
 .word-side{position:absolute;top:407px;font-size:var(--t-display);font-weight:400;letter-spacing:var(--tr-display);color:var(--cream-100);line-height:72px;transition:opacity .8s var(--ease),filter .8s var(--ease)}
 .word-side.l{left:106px}.word-side.r{left:950px}
-.picker{position:absolute;left:368px;top:412px;width:483px;transition:opacity .8s var(--ease),filter .8s var(--ease)}
+.picker{position:absolute;left:340px;top:412px;width:540px;transition:opacity .8s var(--ease),filter .8s var(--ease)}
 .entry{position:relative;height:72px;display:flex;align-items:center;gap:20px}
 .entry .bar{width:5px;height:65px;border-radius:var(--r-xs);background:var(--cream-100);animation:blink 1.1s steps(1) infinite}
 .entry:focus-within .bar{animation-duration:.9s}
 @keyframes blink{50%{opacity:0}}
 .entry input{flex:1;min-width:0;height:72px;border:0;background:transparent;outline:none;font-size:var(--t-display);font-weight:400;letter-spacing:var(--tr-display);color:var(--cream-100);caret-color:transparent}
-.entry input::placeholder{color:var(--cream-100);opacity:1}
+.entry input::placeholder{color:var(--cream-100);opacity:.9;font-size:46px;letter-spacing:var(--tr-display)} /* the question sits a little smaller than what you type */
 /* keyword carousel: no clipping box — each word fades, blurs and scales by its distance from the first slot */
 .sugs{position:relative;height:239px;margin-top:20px;touch-action:none;cursor:grab}
 .sugs.dragging{cursor:grabbing}
@@ -937,7 +937,7 @@ svg.cmp-ic :is(path,circle,rect){vector-effect:non-scaling-stroke;stroke-width:v
   <section class="screen on" id="s-start" aria-label="Start with one word">
     <div class="glass" aria-hidden="true"><div class="pane"></div><svg class="rim"><path/></svg></div>
     <div class="picker">
-      <label class="entry"><span class="bar" aria-hidden="true"></span><span class="sr">Type how you feel or what you need</span><input id="kw" autocomplete="off" spellcheck="false" placeholder="start with keyword" maxlength="18"></label>
+      <label class="entry"><span class="bar" aria-hidden="true"></span><span class="sr">Type how you feel or what you need</span><input id="kw" autocomplete="off" spellcheck="false" placeholder="What are you craving?" maxlength="18"></label>
       <div class="sugs" id="sugs"><ul></ul></div>
     </div>
     <div class="picked" aria-live="polite"><p class="pk-cap">Picked for</p><p class="pk-word" id="pk-word"></p><button class="pk-change" type="button" id="pk-change">Change word</button></div>
