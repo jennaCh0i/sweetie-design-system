@@ -1691,12 +1691,13 @@ $('#order').onclick=()=>{
   go('bag');
 };
 // keep the bowl photo (and its tags) in the free space between the header text and the composer, 24 px clear of both
+const var_m=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--m'))||40;
 function fitPhoto(){
   const L=$('#s-builder .left'), ph=$('#photo'); if(!L||!state.box) return;
   const lr=L.getBoundingClientRect(), k=lr.height/(L.offsetHeight||1);
   const yOf=el=>(el.getBoundingClientRect().bottom-lr.top)/k;
   const top=Math.max(yOf($('#b-desc')),yOf($('#b-meta')))+32;           // under the text block
-  const bottom=($('#b-cmp').getBoundingClientRect().top-lr.top)/k-36;     // above the composer (tags stick out ~12)
+  const bottom=L.offsetHeight-var_m()-36;                               // centred in the panel below the text (the composer now lives in the Sweetie chat)
   const [,,w0,h0]=state.box, sc=Math.min(1,(bottom-top)/h0,(690-80-40)/w0), w=w0*sc, h=h0*sc;
   Object.assign(ph.style,{left:(345-w/2)+'px',top:(top+(bottom-top-h)/2)+'px',width:w+'px',height:h+'px'});
 }
