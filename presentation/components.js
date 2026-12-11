@@ -51,7 +51,7 @@ window.SWEETIE_COMPONENTS = [
  {week:9, label:'Navigation', title:'Nav bar & back', tone:'Serene',
   desc:'A translucent cream nav that sits under the iPad status bar. Back walks your own path: Start → Builder → Chat.',
   interaction:'Tap', where:'Every screen',
-  setup:"buildBowl('Refreshing');go('builder')", wait:1400, focus:'header.nav .nav-l', pad:18},
+  setup:"buildBowl('Refreshing');go('builder')", wait:1400, focus:'header.nav', pad:0, wide:true},
  {week:10, label:'Text input', title:'What are you craving?', tone:'Serene',
   desc:'One word starts the order. Type, or scroll the words inside the glass; a thick cursor waits before the centred text.',
   interaction:'Type · Scroll', where:'Start',
