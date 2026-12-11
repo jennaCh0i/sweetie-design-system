@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sweetie · Final presentation · Advanced Interface</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500&family=Geist+Mono&display=swap">
+<style>
+:root{
+  --green-950:#00473D; --green-700:#41834F; --green-400:#95CC62; --green-200:#C0E396; --green-100:#DBE4CB;
+  --cream-50:#F9F6E6; --cream-100:#F5F3E8; --cream-200:#EBE5DC; --white:#FFF;
+  --n-950:#1A1A1A; --n-600:#595959; --n-500:#6B7180; --n-300:#DDD6CB;
+  --ease:cubic-bezier(.45,0,.2,1); --glide:cubic-bezier(.32,.72,0,1);
+  --glow:radial-gradient(ellipse 60% 90% at 50% 50%,#41834F 0%,#95CC62 49%,#C0E396 70%,#F5F3E8 100%);
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--cream-100);color:var(--n-950);font-family:Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+a{color:inherit}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--n-500)}
+
+/* ── top bar ── */
+.top{position:fixed;inset:0 0 auto 0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;z-index:10}
+.top img{height:20px;display:block}
+.top .mono b{color:var(--green-950);font-weight:400}
+
+/* ── track ── */
+.track{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100vw;height:100vh;scroll-snap-align:start;display:flex;align-items:center;padding:88px 56px 112px;gap:48px}
+
+/* ── intro slides ── */
+.hero{flex-direction:column;justify-content:center;align-items:flex-start;padding-left:max(56px,8vw)}
+.hero h1{font-weight:400;font-size:clamp(64px,11vw,168px);letter-spacing:-.05em;line-height:.95;color:var(--green-950)}
+.hero p{max-width:640px;margin-top:28px;font-size:clamp(18px,1.6vw,24px);font-weight:300;color:var(--n-600);line-height:1.35}
+.hero .glowbox{position:absolute;right:-8vw;top:50%;width:min(60vw,820px);aspect-ratio:1;transform:translateY(-50%);background:radial-gradient(circle at 50% 50%,#41834F 0%,#95CC62 34%,#C0E396 52%,rgba(245,243,232,0) 70%);filter:blur(8px);opacity:.9;pointer-events:none}
+.hero .hex{position:absolute;right:calc(-8vw + min(60vw,820px)/2 - 110px);top:calc(50% - 110px);width:220px;height:220px;display:grid;place-items:center}
+.hero .hex img{width:96px;opacity:.95}
+.rel{position:relative;overflow:hidden}
+
+.text-slide{justify-content:center}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,88px);max-width:1360px;width:100%;align-items:center}
+.cols h2{font-weight:400;font-size:clamp(40px,5vw,76px);letter-spacing:-.04em;line-height:1.02;color:var(--green-950);margin-top:14px}
+.cols .lede{margin-top:22px;font-size:clamp(17px,1.35vw,21px);font-weight:300;line-height:1.45;color:var(--n-600)}
+.facts{display:grid;gap:12px}
+.fact{background:var(--white);border-radius:24px;padding:22px 26px}
+.fact b{display:block;font-weight:500;color:var(--green-950);font-size:17px;margin-bottom:6px}
+.fact span{font-size:15px;color:var(--n-600);line-height:1.45}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.flow span{padding:8px 14px;border-radius:40px;background:var(--green-100);color:var(--green-950);font-size:14px}
+.flow i{font-style:normal;color:var(--n-500);align-self:center}
+.weeks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.weeks button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--white);border-radius:18px;padding:14px 18px;font-size:16px;transition:background .4s var(--ease)}
+.weeks button:hover{background:var(--green-100)}
+.weeks button small{font-family:"Geist Mono",monospace;font-size:11px;color:var(--n-500)}
+
+/* ── week slides: caption + card ── */
+.cap{flex:0 0 clamp(280px,27vw,400px);align-self:center}
+.cap .wk{display:flex;align-items:baseline;gap:14px}
+.cap .num{font-weight:300;font-size:clamp(56px,6vw,96px);letter-spacing:-.05em;line-height:.9;color:var(--green-950)}
+.cap h2{font-weight:400;font-size:clamp(30px,2.8vw,44px);letter-spacing:-.03em;line-height:1.05;color:var(--green-950);margin-top:18px}
+.cap p{margin-top:16px;font-size:16px;line-height:1.5;color:var(--n-600);font-weight:300}
+.cap ul{list-style:none;margin-top:18px;display:grid;gap:6px}
+.cap li{font-size:14px;color:var(--n-600);padding-left:16px;position:relative;line-height:1.4}
+.cap li::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:var(--green-400)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.tags span{padding:5px 12px;border-radius:40px;background:var(--white);font-size:12px;color:var(--n-600)}
+.tags span.t{background:var(--green-100);color:var(--green-950)}
+.open{display:inline-flex;margin-top:22px;font-size:14px;color:var(--green-950);text-decoration:none;padding:10px 16px;border-radius:40px;background:var(--white);transition:background .4s var(--ease)}
+.open:hover{background:var(--green-100)}
+
+.card{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;background:var(--white);border-radius:36px;padding:14px;box-shadow:0 1px 0 rgba(0,0,0,.02),0 30px 60px -40px rgba(0,71,61,.25)}
+.card .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 8px 14px 14px}
+.seg{display:inline-flex;gap:2px;padding:3px;border-radius:40px;background:var(--cream-100)}
+.seg button{all:unset;cursor:pointer;font-size:13px;padding:7px 14px;border-radius:40px;color:var(--n-600);transition:background .45s var(--ease),color .45s var(--ease)}
+.seg button[aria-pressed=true]{background:var(--white);color:var(--green-950);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.seg button:hover:not([aria-pressed=true]){color:var(--green-950)}
+.card .hint{font-size:12px;color:var(--n-500)}
+.stage{position:relative;flex:1;min-height:0;border-radius:26px;background:var(--cream-100);overflow:hidden}
+.crop{position:absolute;left:50%;top:50%;transform-origin:0 0;overflow:hidden;border-radius:18px;opacity:0;transition:opacity .7s var(--ease)}
+.crop.ready{opacity:1}
+.crop iframe{position:absolute;border:0;background:transparent}
+.stage .load{position:absolute;inset:0;display:grid;place-items:center}
+.stage .load i{width:56px;height:56px;border-radius:50%;background:var(--glow);animation:breath 2.4s var(--ease) infinite}
+@keyframes breath{0%,100%{transform:scale(.7);opacity:.6}50%{transform:scale(1);opacity:1}}
+
+/* device-style crops for the app */
+.stage.dark{background:linear-gradient(160deg,#0f3a33,#00473D 55%,#1d5a3c)}
+.devices{display:flex;gap:28px;align-items:center;justify-content:center;height:100%;padding:28px}
+
+/* ── closing ── */
+.links{display:grid;gap:10px;margin-top:28px}
+.links a{display:flex;justify-content:space-between;align-items:center;background:var(--white);border-radius:20px;padding:18px 22px;text-decoration:none;font-size:18px;transition:background .4s var(--ease)}
+.links a:hover{background:var(--green-100)}
+.links small{font-family:"Geist Mono",monospace;font-size:11px;color:var(--n-500)}
+
+/* ── bottom nav ── */
+.nav{position:fixed;left:0;right:0;bottom:0;height:88px;display:flex;align-items:center;justify-content:center;gap:16px;z-index:10;pointer-events:none}
+.nav>*{pointer-events:auto}
+.arrow{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--white);color:var(--green-950);transition:background .4s var(--ease),opacity .4s}
+.arrow:hover{background:var(--green-100)}
+.arrow[disabled]{opacity:.3;cursor:default}
+.arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.dots{display:flex;align-items:center;gap:4px;padding:6px;border-radius:40px;background:rgba(255,255,255,.75);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.dots button{all:unset;cursor:pointer;height:32px;min-width:32px;padding:0 10px;border-radius:40px;display:grid;place-items:center;font-family:"Geist Mono",monospace;font-size:11px;color:var(--n-500);transition:background .5s var(--ease),color .5s var(--ease)}
+.dots button[aria-current=true]{background:var(--green-950);color:var(--white)}
+.dots button:hover:not([aria-current=true]){background:var(--green-100);color:var(--green-950)}
+.count{position:fixed;right:40px;bottom:34px;z-index:10}
+
+@media (max-width:900px){
+  html,body{overflow:auto}
+  .slide{flex-direction:column;padding:80px 20px 110px;height:auto;min-height:100vh}
+  .cap{flex:none;align-self:stretch}
+  .card{height:70vh;flex:none;width:100%}
+  .cols{grid-template-columns:1fr}
+  .weeks{grid-template-columns:1fr}
+  .dots .lbl{display:none}
+}
+@media (prefers-reduced-motion:reduce){.track{scroll-behavior:auto}*{transition-duration:.01ms!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <img src="../app/assets/sweetie-wordmark.png" alt="sweetie">
+  <span class="mono">Advanced Interface · <b>IXD-404</b> · Fall 2026</span>
+</header>
+
+<main class="track" id="track">
+
+  <!-- 00 · title -->
+  <section class="slide hero rel" data-label="Intro">
+    <div class="glowbox" aria-hidden="true"></div>
+    <div class="mono">Final presentation · Jenna Choi</div>
+    <h1>Sweetie</h1>
+    <p>An AI-powered way to order at sweetgreen that starts with one word. A design system of interactive components, built one component per week.</p>
+  </section>
+
+  <!-- 01 · concept -->
+  <section class="slide text-slide" data-label="Concept">
+    <div class="cols">
+      <div>
+        <div class="mono">Concept</div>
+        <h2>Start with one word.</h2>
+        <p class="lede">Ordering a bowl today means scrolling a long menu and making dozens of tiny choices. Sweetie flips that around. You say what you're craving in a single word, like “Refreshing” or “Pre-workout,” and Sweetie suggests bowls built around it. From there you shape the bowl by sliding ingredient bars or by describing changes in plain words, and you can chat with the ingredients themselves.</p>
+        <div class="flow"><span>What are you craving?</span><i>→</i><span>Six bowls around one word</span><i>→</i><span>Bowl builder</span><i>→</i><span>Chat with ingredients</span><i>→</i><span>Bag · kiosk checkout</span></div>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>Calm by default</b><span>Food ordering should feel unhurried. Most components use a Serene tone: sage and cream, soft fades and slow settling motion, no glow or bounce.</span></div>
+        <div class="fact"><b>One system, many tones</b><span>Each week explored the same component in several tones (Serene, Playful, Energetic, Elegant). Serene drives ordering, Elegant drives order history.</span></div>
+        <div class="fact"><b>Built in the real product</b><span>Every component is coded and lives inside a working prototype for iPad (in-store kiosk) and iPhone, using the same tokens as the Figma variables.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · background -->
+  <section class="slide text-slide" data-label="Process">
+    <div class="cols">
+      <div>
+        <div class="mono">Background · process</div>
+        <h2>Ten weeks, ten components, one system.</h2>
+        <p class="lede">Dan's brief gave one interface component a week, each with a tone word to design toward. The final asked to unify them into a cohesive design system, redesigning and refining along the way. I built every week as live code, then pulled each component into the Sweetie app so it was tested in a real flow, not just on a spec sheet.</p>
+      </div>
+      <div class="weeks" id="weeklist"></div>
+    </div>
+  </section>
+
+  <!-- week slides are generated from WEEKS below -->
+
+</main>
+
+<nav class="nav" aria-label="Slides">
+  <button class="arrow" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <div class="dots" id="dots"></div>
+  <button class="arrow" id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+</nav>
+<div class="count mono" id="count"></div>
+
+<script>
+/* Each week: views are live crops of the real week page (selector + index),
+   or a live app frame. Only the visible slide and its neighbours load. */
+const WEEKS=[
+ {n:'01',title:'Loaders',page:'../wk01-loaders/',tone:['Fresh'],lecture:'Introduction and terminology',
+  text:'Three progress indicators for “Finding your bowl…”, each with an indeterminate and a determinate version.',
+  points:['Capsule: three ingredient-bar pills whose knobs glide out of step','Petal: six leaves turning like coins as they ripen to green','Pool: rounded-hexagon ripples of the Sweetie glow. This one became the app loader'],
+  views:[['Pool','.pair',2],['Petal','.pair',1],['Capsule','.pair',0]]},
+ {n:'02',title:'Badges & tooltips',page:'../wk02-badges/',tone:['Serene'],lecture:'Elements of design',
+  text:'Badges and tooltips in one calm tone. Badges fade in from a soft blur and breathe, tooltips rise slowly, plain or with an action.',
+  points:['Five sets: Bag, Location, Ingredient, sg badge, Carrot','Badges go none ↔ dot and none ↔ count','The carrot asks a question you can tap into the chat'],
+  views:[['Bag','.grid',0],['Location','.grid',1],['Ingredient','.grid',2],['Carrot','.grid',4]]},
+ {n:'03',title:'Selectors',page:'../wk03-selectors/',tone:['Serene','Playful','Energetic','Elegant'],lecture:'Form and content',
+  text:'Switch, checkbox and radio in four tones, twelve components in all. The same controls run the Sweetie profile page.',
+  points:['Serene: the Sweetie gradient fades into the control on hover','Playful: elastic hexagon knob · Energetic: worm stretch','Elegant: ink flows in from the pointer'],
+  views:[['Serene','.grid3',0],['Playful','.grid3',1],['Energetic','.grid3',2],['Elegant','.grid3',3],['Profile','#phone',0]]},
+ {n:'04',title:'Sliders',page:'../wk04-sliders/',tone:['Serene','Playful','Elegant'],lecture:'Motion',
+  text:'In the bowl builder every ingredient bar is a slider. Slide across it and it names your portion: None, Less, Good amount, More, A lot.',
+  points:['Sliding to None removes the ingredient from the bowl','Let go and the fill settles on the nearest portion (600 ms, no bounce)','The first tablet prototype shipped this week'],
+  views:[['Bowl builder','#builder',0],['Serene','.stage',0],['Playful','.stage',2],['Elegant','.stage',4]]},
+ {n:'05',title:'Lists',page:'../wk05-lists/',tone:['Serene','Elegant'],lecture:'Color',
+  text:'One list item structure for both side sheets of the app: leading slot, one or two lines of text, trailing slot.',
+  points:['Display, expand and navigate rows','Order details in Order history','The profile sheet (try the rows, they are live)'],
+  views:[['Order details','.proto-grid',0],['Profile','.proto-grid',1]]},
+ {n:'06',title:'Menus',page:'../wk06-menus/',tone:['Serene','Elegant'],lecture:'Typography / visual design theory',
+  text:'A menu system with sections, badges, shortcuts and submenus, in two tones.',
+  points:['Serene account menu behind the profile icon, with a Dietary submenu','Elegant order menu on every past order (···, right-click or long press)','Enabled, Hover and Pressed on every row'],
+  views:[['Serene · Account','.panel.wide',0],['Elegant · Order','.panel.wide',3]]},
+ {n:'07',title:'Toolbars',page:'../wk07-toolbars/',tone:['Serene','Elegant'],lecture:'Midterm review',
+  text:'A floating sage toolbar for the Chat with ingredients canvas, and Elegant header and selection toolbars for Order history.',
+  points:['Groups, dividers, icon, text and icon + text buttons','Left, centre and split alignment','The iPhone version of the app started this week'],
+  views:[['Serene · Canvas','#comp-serene',0],['Elegant · Orders','#comp-elegant',0]]},
+ {n:'08',title:'Buttons',page:'../wk08-buttons/',tone:['Serene','Elegant'],lecture:'Grid',
+  text:'One button system with three levels of emphasis (fill, soft fill, outline), every button a full pill with 44 pt tap areas.',
+  points:['Serene runs the in-store kiosk checkout: Pay · total, Add another bowl, For here · To go','Elegant runs order details: Reorder, receipt, favorite, rating','Enabled, Hover, Pressed and Disabled on every level'],
+  views:[['Serene','.panel.wide',0],['Serene group','#grp-serene',0],['Elegant','.panel.wide',4]]},
+ {n:'09',title:'Navigation',page:'../app/index.html?ipad=12.9',tone:['Serene'],lecture:'Visual rhetoric',
+  text:'Navigation across the whole app: a translucent cream nav bar, the back stack between flows, and a full-screen iPad kiosk build.',
+  points:['Nav sits under the iPadOS status bar with a matching blur','Back button walks your path: Start → Builder → Chat','Real iPad plays like an app: Add to Home Screen, no browser bars'],
+  app:[['iPad 11″','../app/index.html?embed',1210,834],['iPad Pro 12.9″','../app/index.html?embed&ipad=12.9',1210,907],['iPhone','../app/phone.html?embed',393,852]]},
+ {n:'10',title:'Text input',page:'../app/index.html',tone:['Serene'],lecture:'UI analysis',
+  text:'Text is how you talk to Sweetie. One word starts an order, and plain words adjust a bowl or ask an ingredient a question.',
+  points:['“What are you craving?” with a thick cursor and live suggestions','Adjust with words: a two-layer composer that floats over the builder','iOS keyboard on every field, and screens that make room for it'],
+  app:[['Start','../app/index.html?embed',1210,834,'1'],['Builder','../app/index.html?embed',1210,834,'2'],['Chat','../app/index.html?embed',1210,834,'3'],['iPhone','../app/phone.html?embed',393,852]]},
+ {n:'Final',title:'Sweetie, unified',page:'../app/',tone:['Serene','Elegant'],lecture:'Pre-final review → final',
+  text:'Every component in one flow. After pre-final feedback, Start and Discover became one place: one word opens six bowls around it.',
+  points:['Loader, badges, selectors, sliders, lists, menus, toolbars and buttons all in use','Photos graded to one light; icons on one 24 grid','Chat with ingredients: one assistant behind the Sweetie mark'],
+  app:[['Tablet app','../app/index.html?embed',1210,834],['Order history','../app/index.html?embed',1210,834,'4'],['Bag','../app/index.html?embed',1210,834,'5']]},
+];
+
+const track=document.getElementById('track');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+WEEKS.forEach((w,i)=>{
+  const s=document.createElement('section'); s.className='slide week'; s.dataset.label=w.n; s.dataset.w=i;
+  const isNum=/^\d/.test(w.n);
+  const views=w.views||w.app;
+  s.innerHTML=`
+    <div class="cap">
+      <div class="mono">${isNum?'Week '+w.n+' · ':''}Lecture: ${esc(w.lecture)}</div>
+      <div class="wk"><span class="num">${isNum?w.n:'✦'}</span></div>
+      <h2>${esc(w.title)}</h2>
+      <p>${esc(w.text)}</p>
+      <ul>${w.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
+      <div class="tags">${w.tone.map(t=>`<span class="t">${t}</span>`).join('')}</div>
+      <a class="open" href="${w.page}" target="_blank" rel="noopener">Open ${isNum&&w.views?'the full week page':'the live prototype'} ↗</a>
+    </div>
+    <div class="card">
+      <div class="bar">
+        <div class="seg" role="group" aria-label="Component">${views.map((v,j)=>`<button data-v="${j}" aria-pressed="${j===0}">${esc(v[0])}</button>`).join('')}</div>
+        <span class="hint">Live · try it</span>
+      </div>
+      <div class="stage${w.app?' dark':''}"><div class="load"><i></i></div></div>
+    </div>`;
+  track.appendChild(s);
+  s.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
+    s.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    mount(s,+b.dataset.v);
+  });
+});
+
+/* closing slide */
+const end=document.createElement('section'); end.className='slide text-slide'; end.dataset.label='Thanks';
+end.innerHTML=`<div class="cols"><div><div class="mono">Thank you</div><h2>Try Sweetie yourself.</h2>
+<p class="lede">Everything here is live code on the same tokens as the Figma file. Open the prototypes on an iPad or a phone and add them to your home screen to play them like an app.</p></div>
+<div class="links">
+<a href="../app/" target="_blank" rel="noopener">Tablet kiosk · iPad 11″ <small>app/</small></a>
+<a href="../app/index.html?ipad=12.9" target="_blank" rel="noopener">iPad Pro 12.9″ <small>app/?ipad=12.9</small></a>
+<a href="../app/phone.html" target="_blank" rel="noopener">iPhone app <small>app/phone.html</small></a>
+<a href="../" target="_blank" rel="noopener">All weekly pages <small>index</small></a>
+</div></div>`;
+track.appendChild(end);
+
+/* week list on the process slide */
+const slides=[...track.querySelectorAll('.slide')];
+document.getElementById('weeklist').innerHTML=WEEKS.map((w,i)=>`<button data-go="${slides.findIndex(s=>s.dataset.w==i)}">${/^\d/.test(w.n)?'Week '+w.n+' · ':''}${esc(w.title)}<small>${w.tone.join(' · ')}</small></button>`).join('');
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goTo(+b.dataset.go));
+
+/* ── live crops ── */
+function mount(slide,vi){
+  const w=WEEKS[slide.dataset.w], stage=slide.querySelector('.stage');
+  const v=(w.views||w.app)[vi];
+  stage.querySelectorAll('.crop,.devices').forEach(n=>n.remove());
+  stage.querySelector('.load').style.display='';
+  slide.dataset.mounted=vi;
+  if(w.app){ mountApp(stage,v); return; }
+  const [,sel,idx]=v, PAD=24, W=1440;
+  const crop=document.createElement('div'); crop.className='crop';
+  const f=document.createElement('iframe'); f.loading='eager'; f.title=w.title+' · '+v[0];
+  f.style.width=W+'px'; f.style.height='900px';
+  crop.appendChild(f); stage.appendChild(crop);
+  f.onload=()=>{
+    const d=f.contentDocument, win=f.contentWindow;
+    const st=d.createElement('style');
+    st.textContent='html,body{overflow:hidden!important;scrollbar-width:none}html::-webkit-scrollbar{display:none}.toast{display:none!important}';
+    d.head.appendChild(st);
+    const place=()=>{
+      const el=d.querySelectorAll(sel)[idx]; if(!el) return;
+      el.closest('.concept')?.classList.add('in');
+      const r=el.getBoundingClientRect(), top=r.top+win.scrollY;
+      const cw=r.width+PAD*2, ch=r.height+PAD*2;
+      f.style.height=Math.max(ch,200)+'px';
+      win.scrollTo(0,top-PAD);
+      f.style.left=(-(r.left-PAD))+'px'; f.style.top='0px';
+      crop.style.width=cw+'px'; crop.style.height=ch+'px';
+      const sw=stage.clientWidth-48, sh=stage.clientHeight-48;
+      const k=Math.min(sw/cw, sh/ch, 1.35);
+      crop.style.transform=`scale(${k}) translate(-50%,-50%)`;
+      crop.style.background=getComputedStyle(d.body).backgroundColor;
+    };
+    setTimeout(()=>{place(); setTimeout(()=>{place(); crop.classList.add('ready'); stage.querySelector('.load').style.display='none';},500);},600);
+    crop._place=place;
+  };
+  f.src=w.page;
+}
+function mountApp(stage,v){
+  const [,url,aw,ah,key]=v;
+  const box=document.createElement('div'); box.className='devices';
+  const crop=document.createElement('div'); crop.className='crop'; crop.style.position='relative'; crop.style.left='auto'; crop.style.top='auto';
+  crop.style.borderRadius=aw<600?'44px':'28px';
+  const f=document.createElement('iframe'); f.title='Sweetie prototype';
+  f.style.cssText=`width:${aw}px;height:${ah}px;left:0;top:0`;
+  crop.style.width=aw+'px'; crop.style.height=ah+'px';
+  crop.appendChild(f); box.appendChild(crop); stage.appendChild(box);
+  const fit=()=>{const k=Math.min((stage.clientWidth-56)/aw,(stage.clientHeight-56)/ah);
+    crop.style.transform=`scale(${k})`; crop.style.margin=`${-(ah*(1-k))/2}px ${-(aw*(1-k))/2}px`; crop.style.transformOrigin='50% 50%';};
+  fit(); crop._place=fit;
+  f.onload=()=>{
+    setTimeout(()=>{
+      try{ const d=f.contentDocument; d.activeElement&&d.activeElement.blur();
+        if(key) d.body.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true}));
+      }catch(e){}
+      crop.classList.add('ready'); stage.querySelector('.load').style.display='none';
+    },key?900:300);
+  };
+  f.src=url;
+}
+function unmount(slide){
+  if(slide.dataset.mounted===undefined) return;
+  slide.querySelectorAll('.crop,.devices').forEach(n=>n.remove());
+  slide.querySelector('.load').style.display='';
+  delete slide.dataset.mounted;
+}
+
+/* ── carousel ── */
+const dots=document.getElementById('dots');
+dots.innerHTML=slides.map((s,i)=>`<button aria-label="${s.dataset.label}" data-i="${i}">${/^\d/.test(s.dataset.label)?s.dataset.label:'<span class="lbl">'+s.dataset.label+'</span>'}</button>`).join('');
+dots.querySelectorAll('button').forEach(b=>b.onclick=()=>goTo(+b.dataset.i));
+let cur=-1;
+function goTo(i){ i=Math.max(0,Math.min(slides.length-1,i)); track.scrollTo({left:slides[i].offsetLeft}); }
+function setCur(i){
+  if(i===cur) return; cur=i;
+  dots.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===i));
+  document.getElementById('prev').disabled=i===0; document.getElementById('next').disabled=i===slides.length-1;
+  document.getElementById('count').textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+  history.replaceState(null,'','#'+slides[i].dataset.label.toLowerCase());
+  slides.forEach((s,j)=>{ if(!s.classList.contains('week')) return;
+    if(Math.abs(j-i)<=1){ if(s.dataset.mounted===undefined){ const p=s.querySelector('.seg [aria-pressed=true]'); mount(s,+(p?p.dataset.v:0)); } }
+    else unmount(s);
+  });
+}
+let raf; track.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>setCur(Math.round(track.scrollLeft/track.clientWidth)));});
+document.getElementById('prev').onclick=()=>goTo(cur-1);
+document.getElementById('next').onclick=()=>goTo(cur+1);
+const keys=e=>{ if(e.target.closest&&e.target.closest('input,textarea,[contenteditable]')) return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();goTo(cur+1);}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();goTo(cur-1);} };
+addEventListener('keydown',keys);
+/* vertical wheel turns slides on desktop */
+let wheelLock=0;
+track.addEventListener('wheel',e=>{ if(innerWidth<=900) return; if(Math.abs(e.deltaY)<=Math.abs(e.deltaX)) return;
+  e.preventDefault(); const now=Date.now(); if(now<wheelLock||Math.abs(e.deltaY)<12) return; wheelLock=now+700; goTo(cur+(e.deltaY>0?1:-1)); },{passive:false});
+addEventListener('resize',()=>{ document.querySelectorAll('.crop').forEach(c=>c._place&&c._place()); goTo(cur); });
+
+/* start from the hash */
+const start=slides.findIndex(s=>'#'+s.dataset.label.toLowerCase()===decodeURIComponent(location.hash));
+track.style.scrollBehavior='auto'; track.scrollLeft=start>0?slides[start].offsetLeft:0; track.style.scrollBehavior='';
+setCur(start>0?start:0);
+</script>
+</body>
+</html>
