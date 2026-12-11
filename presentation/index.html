@@ -35,7 +35,7 @@ a{color:inherit;text-decoration:none}
 .item .lbl{display:flex;align-items:baseline;gap:8px;font-size:15px;color:var(--muted);margin:0 0 12px 4px;letter-spacing:-.03em}
 .item .lbl b{font-weight:500;color:var(--dark)}
 .item .sq{display:grid;place-items:center;height:var(--card);min-width:calc(var(--card)*.78);padding:0 calc(var(--card)*.15);overflow:hidden;background:var(--tile);border-radius:32px;position:relative}
-.item img{width:auto;height:auto;max-height:calc(var(--card)*.7);max-width:calc(var(--card)*1.3);display:block;border-radius:20px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 18px 40px -18px rgba(0,0,0,.22);transition:transform .9s var(--ease);pointer-events:none}
+.item img{width:auto;height:auto;display:block;border-radius:20px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 18px 40px -18px rgba(0,0,0,.22);transition:transform .9s var(--ease);pointer-events:none}
 .item .chips{position:absolute;left:50%;bottom:14px;transform:translate(-50%,6px);display:flex;gap:4px;padding:3px;border-radius:40px;background:var(--green-100);opacity:0;transition:opacity .45s var(--ease),transform .45s var(--ease)!important;transition:opacity .35s var(--ease)}
 .item .chips span{padding:4px 10px;border-radius:40px;font-size:12px;color:var(--green-950);white-space:nowrap}
 .item .chips span+span{background:#fff}
@@ -135,7 +135,7 @@ const slug=c=>isWk(c)?'week-'+c.week:'final';
 const row=$('#row');
 row.innerHTML=C.map((c,i)=>`<button class="item" data-i="${i}" aria-label="${esc((isWk(c)?'Week '+c.week:'Final')+', '+c.label+': open spec')}">
   <span class="lbl"><b>${isWk(c)?'Week '+c.week:'Final'}</b>${esc(c.label)}</span>
-  <span class="sq"><span class="chips"><span>${esc(c.title)}</span><span>${esc(c.interaction.split(' · ')[0])}</span></span><img src="cards/${String(i+1).padStart(2,'0')}.webp" width="${SIZES[i][0]}" height="${SIZES[i][1]}" alt=""></span></button>`).join('')+'<span class="tail"></span>';
+  <span class="sq"><span class="chips"><span>${esc(c.title)}</span><span>${esc(c.interaction.split(' · ')[0])}</span></span><img src="cards/${String(i+1).padStart(2,'0')}.webp" width="${SIZES[i][0]}" height="${SIZES[i][1]}" style="width:min(${Math.round(SIZES[i][0]*.36)}px,calc(var(--card)*${(.5*SIZES[i][0]/SIZES[i][1]).toFixed(3)}),calc(var(--card)*.95))" alt=""></span></button>`).join('')+'<span class="tail"></span>';
 
 /* progress: one small hexagon per card, filled while the card is in view */
 const hexes=$('#hexes'); hexes.innerHTML=C.map(()=>'<i></i>').join('');
@@ -156,7 +156,7 @@ const spec=$('#spec'), win=$('#win'), stage=$('#stage');
 let cur=-1, frame=null, timer=0, region=null, opener=null;
 
 function sizeWin(){ const a=region||{w:SIZES[cur][0],h:SIZES[cur][1]};
-  const k=Math.min(stage.clientWidth*.8/a.w, (stage.clientHeight-140)/a.h, region?2.2:9);
+  const k=Math.min(stage.clientWidth*.62/a.w, (stage.clientHeight-180)/a.h, region?1.5:9);
   win.style.width=Math.round(a.w*k)+'px'; win.style.height=Math.round(a.h*k)+'px'; winK=Math.round(a.w*k)/a.w; placeFrame(); }
 let winK=1;
 function placeFrame(){ if(!frame||!region) return; const k=winK;
