@@ -55,7 +55,7 @@ a{color:inherit;text-decoration:none}
 .spec.open .box{transform:none}
 .stage{position:relative;min-height:0;display:grid;place-items:center;padding-top:40px;background:var(--tile)}
 .side{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:36px;align-items:end;padding:26px 30px 26px;border-top:1px solid rgba(0,0,0,.06)}
-.win{position:relative;overflow:hidden;border-radius:24px;background:#fff;box-shadow:0 1px 2px rgba(0,71,61,.06),0 26px 60px -30px rgba(0,71,61,.4)}
+.win{position:relative;overflow:hidden;border-radius:24px;clip-path:inset(0 round 24px);isolation:isolate;background:#fff;box-shadow:0 1px 2px rgba(0,71,61,.06),0 26px 60px -30px rgba(0,71,61,.4)}
 .win iframe{position:absolute;left:0;top:0;width:1210px;height:834px;border:0;transform-origin:0 0;opacity:0;transition:opacity .6s var(--ease)}
 .win.ready iframe{opacity:1}
 .win .breath{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .4s}
