@@ -962,18 +962,16 @@ svg.cmp-ic :is(path,circle,rect){vector-effect:non-scaling-stroke;stroke-width:v
 .entry .mirror.ph-m{font-size:54px;font-weight:300}
 .sugs{display:none}
 
-/* keyword dial: one word in the glass, a dial below it scrolls left and right through presets */
-.dial{position:relative;margin:54px auto 0;width:540px;height:96px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent);mask-image:linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent)}
+/* keyword dial: one word in the glass; below it, a wordless wheel. Only its edge shows: ticks curve away and fade like a knob
+   seen side-on, presets are small dots, and the glowing point at the top marks the word in the glass. */
+.dial{position:relative;margin:46px auto 0;width:520px;height:104px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .dial.dragging{cursor:grabbing}
 .dial:focus{outline:none}
-.dial:focus-visible .dial-ptr{box-shadow:0 0 0 3px rgba(255,255,255,.35)}
-.dial-track{position:absolute;left:50%;top:0;height:100%;will-change:transform}
-.dial-tick{position:absolute;top:14px;width:1.5px;height:14px;margin-left:-.75px;border-radius:1px;background:var(--cream-100);opacity:.45}
-.dial-tick.major{top:8px;height:26px;width:2px;margin-left:-1px;opacity:.8}
-.dial-lbl{position:absolute;top:46px;transform:translateX(-50%);white-space:nowrap;font-size:var(--t-body-s);letter-spacing:var(--tr-body-s);color:var(--cream-100);opacity:.6;transition:opacity .3s var(--ease),color .3s var(--ease)}
-.dial-lbl.on{opacity:1;color:#fff}
-.dial-ptr{position:absolute;left:50%;top:0;width:4px;height:40px;margin-left:-2px;border-radius:2px;background:#fff;box-shadow:0 0 12px rgba(255,255,255,.55);pointer-events:none}
+.dial:focus-visible .dial-ptr{box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
+.dial-track{position:absolute;inset:0}
+.dial-tick{position:absolute;left:50%;top:0;width:1.5px;height:12px;border-radius:1px;background:var(--cream-100);transform-origin:50% 0;will-change:transform,opacity;pointer-events:none}
+.dial-tick.major{width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 calc(var(--g,0) * 10px) rgba(255,255,255,.9)}
+.dial-ptr{position:absolute;left:50%;top:9px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none} /* a soft glow behind the dot that sits at the top */
 #s-start .word-swap{animation:wordSwap .32s var(--ease)}
 @keyframes wordSwap{from{opacity:.25;filter:blur(3px);transform:translateY(5px)}}
 
@@ -1014,7 +1012,7 @@ svg.cmp-ic :is(path,circle,rect){vector-effect:non-scaling-stroke;stroke-width:v
 .sc-card .sc-cl span{height:26px;padding:0 10px;border-radius:13px;background:#DBE4CB;font-size:var(--t-cap);line-height:26px}
 .sc-card .sc-cl span.off{background:transparent;box-shadow:inset 0 0 0 .5px var(--line);color:var(--text-3);text-decoration:line-through}
 .sc-card small{font-size:var(--t-cap);color:var(--text-3)}
-@media (prefers-reduced-motion:reduce){#app.sc-open .sc,#app.sc-closing .sc{animation:none}.dial-track{transition:none}}
+@media (prefers-reduced-motion:reduce){#app.sc-open .sc,#app.sc-closing .sc{animation:none}.dial-ptr{box-shadow:none}}
 </style>
 </head>
 <body>
@@ -1487,13 +1485,18 @@ function phStart(){ if(kw.value) return; phIdle=true; const run=++phRun, rm=matc
     } })(); }
 /* ── keyword dial: one word in the glass; slide the dial left / right to step through presets ── */
 const DIAL=['Energetic','Pre-workout','Fresh','Refreshing','Citrusy','Balanced','High protein','Light','Comforting','Cozy','Spicy','Crunchy'];
-const STEP=120, MINOR=5; let dCur=0, dTgt=0, dIdx=-1, dRaf=null, dDrag=null, dVel=0, dWheel=null;
-dialTrack.innerHTML=DIAL.map((w,i)=>[...Array(i<DIAL.length-1?MINOR:1)].map((_,j)=>`<i class="dial-tick${j?'':' major'}" style="left:${i*STEP+j*STEP/MINOR}px"></i>`).join('')
-  +`<span class="dial-lbl" data-i="${i}" style="left:${i*STEP}px">${w}</span>`).join('');
+const STEP=100, MINOR=6, WR=250, WTOP=22; let dCur=0, dTgt=0, dIdx=-1, dRaf=null, dDrag=null, dVel=0, dWheel=null; // WR = wheel radius, WTOP = its rim's top
+const TICKS=[]; for(let k=0;k<=(DIAL.length-1)*MINOR;k++){ const el=document.createElement('i'); el.className='dial-tick'+(k%MINOR?'':' major'); dialTrack.appendChild(el); TICKS.push({el,x:k*STEP/MINOR,major:!(k%MINOR)}); }
 const dMax=()=>(DIAL.length-1)*STEP;
-function dPaint(){ dialTrack.style.transform=`translateX(${(-dCur).toFixed(2)}px)`;
+function dPaint(){
+  for(const t of TICKS){ const a=(t.x-dCur)/WR; // angle round the wheel; 0 = the top
+    if(Math.abs(a)>1.05){ t.el.style.opacity=0; continue; }
+    const c=Math.max(0,1-Math.pow(Math.abs(a)/1.05,2)), near=Math.max(0,1-Math.abs(t.x-dCur)/STEP);
+    t.el.style.top=(WTOP+WR)+'px';
+    t.el.style.transform=`translateX(-50%) rotate(${(a*57.2958).toFixed(2)}deg) translateY(${-WR+(t.major?-3:0)}px) scale(${t.major?(1+near*.6).toFixed(3):(.55+.45*c).toFixed(3)})`; if(t.major) t.el.style.setProperty('--g',near.toFixed(3));
+    t.el.style.opacity=(c*(t.major?.5+.5*near:.5)).toFixed(3); }
   const i=clamp(Math.round(dCur/STEP),0,DIAL.length-1);
-  if(i!==dIdx){ dIdx=i; $$('.dial-lbl',dialTrack).forEach(l=>l.classList.toggle('on',+l.dataset.i===i)); dialEl.setAttribute('aria-valuenow',i); dialEl.setAttribute('aria-valuetext',DIAL[i]);
+  if(i!==dIdx){ dIdx=i; dialEl.setAttribute('aria-valuenow',i); dialEl.setAttribute('aria-valuetext',DIAL[i]);
     if(!phIdle) setWord(DIAL[i]); } }
 function dTick(){ if(!dDrag) dCur+=(dTgt-dCur)*.14; dPaint();
   if(dDrag||Math.abs(dTgt-dCur)>.2) dRaf=requestAnimationFrame(dTick); else { dCur=dTgt; dPaint(); dRaf=null; } }
@@ -1507,7 +1510,8 @@ dialEl.addEventListener('pointermove',e=>{ if(!dDrag) return; const dx=(e.client
     let x=dDrag.o-dx; const m=dMax(); if(x<0) x*=.35; if(x>m) x=m+(x-m)*.35; dCur=dTgt=x; } });
 const dEnd=e=>{ if(!dDrag) return; const moved=dDrag.moved; dDrag=null; dialEl.classList.remove('dragging');
   if(moved) dialTo(Math.round((dCur+dVel*200)/STEP));
-  else { const l=e.target.closest('.dial-lbl'); if(l) dialTo(+l.dataset.i); else { dialTo(dIdx); setWord(DIAL[dIdx]); } } };
+  else { const r=dialEl.getBoundingClientRect(), f=(e.clientX-r.left)/r.width; // a tap: left side steps back, right side forward, the middle takes the word
+    if(f<.4) dialTo(dIdx-1); else if(f>.6) dialTo(dIdx+1); else { dialTo(dIdx); setWord(DIAL[dIdx]); } } };
 dialEl.addEventListener('pointerup',dEnd); dialEl.addEventListener('pointercancel',()=>{ if(dDrag){ dDrag=null; dialEl.classList.remove('dragging'); dialTo(Math.round(dCur/STEP)); } });
 dialEl.addEventListener('wheel',e=>{ e.preventDefault(); phStop(); const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
   dTgt=clamp(dTgt+d*.6,-30,dMax()+30); dRun(); clearTimeout(dWheel); dWheel=setTimeout(()=>dialTo(Math.round(dTgt/STEP)),120); },{passive:false});
