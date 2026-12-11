@@ -941,12 +941,85 @@ svg.cmp-ic :is(path,circle,rect){vector-effect:non-scaling-stroke;stroke-width:v
 .sb-ring.on .fg{animation:sbfill 3.4s linear forwards}
 @keyframes sbfill{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){#sb,#sb.open{transition:none}}
+
+/* ═════════════ Dec 11 · final critique (Dan) ═════════════ */
+/* nav: lighter and glossier — more of each screen shows through, with a soft white sheen on top */
+.nav{background:linear-gradient(180deg,rgba(255,255,255,.46),rgba(250,248,238,.26));-webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7);
+  border-bottom:.5px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 1px 0 rgba(0,40,30,.05),0 8px 24px rgba(0,40,30,.04);
+  transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s var(--ease),filter .5s var(--ease)}
+/* no nav on the first page: it drops in once you reach the ingredients (the builder) */
+#app[data-screen=start] .nav{transform:translateY(-100%);opacity:0;filter:blur(6px);pointer-events:none;transition:transform .5s var(--exit,ease-in),opacity .35s var(--ease),filter .35s var(--ease)}
+/* the question: lighter weight */
+.entry input::placeholder{font-weight:300}
+/* primary buttons: medium weight */
+.bt[data-tone=serene][data-level="1"]{font-weight:500}
+
+/* typed-in question: an overlay types the prompt, then swaps it for an example word */
+.entry .ph{position:absolute;top:0;height:72px;line-height:72px;white-space:pre;font-size:54px;font-weight:300;letter-spacing:var(--tr-display);color:var(--cream-100);opacity:.9;pointer-events:none;text-align:left;transition:opacity .3s var(--ease)}
+.entry .ph.ex{opacity:.62}
+.entry .ph.gone{opacity:0}
+.entry .bar{transition:left .45s var(--ease)}
+.entry .mirror.ph-m{font-size:54px;font-weight:300}
+.sugs{display:none}
+
+/* keyword dial: one word in the glass; below it, a wordless wheel. Only its edge shows: ticks curve away and fade like a knob
+   seen side-on, presets are small dots, and the glowing point at the top marks the word in the glass. */
+.dial{position:relative;margin:46px auto 0;width:520px;height:104px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.dial.dragging{cursor:grabbing}
+.dial:focus{outline:none}
+.dial:focus-visible .dial-ptr{box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
+.dial-track{position:absolute;inset:0}
+.dial-tick{position:absolute;left:50%;top:0;width:1.5px;height:12px;border-radius:1px;background:var(--cream-100);transform-origin:50% 0;will-change:transform,opacity;pointer-events:none}
+.dial-tick.major{width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 calc(var(--g,0) * 10px) rgba(255,255,255,.9)}
+.dial-ptr{position:absolute;left:50%;top:9px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none} /* a soft glow behind the dot that sits at the top */
+#s-start .word-swap{animation:wordSwap .32s var(--ease)}
+@keyframes wordSwap{from{opacity:.25;filter:blur(3px);transform:translateY(5px)}}
+
+/* six bowls around the word: clear glass instead of solid cream */
+.opt .pane{position:absolute;left:8px;top:18px;width:240px;height:220px;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.08) 55%,rgba(255,255,255,.18));transition:transform .7s var(--ease),background .7s var(--ease)}
+.opt svg path{fill:url(#optglass);stroke:rgba(255,255,255,.7);stroke-width:1}
+.opt span{color:#fff;text-shadow:0 1px 10px rgba(0,50,30,.18)}
+.opt:hover .pane{transform:scale(1.04)}
+.opt.chosen svg path{fill:rgba(245,243,232,.92)} .opt.chosen span{color:var(--green-950);text-shadow:none} .opt.chosen .pane{transform:scale(1.08)}
+
+/* Sweetie chat: the button stretches into the chat's input pill, then the card rises out of it */
+#app .sc{opacity:1;filter:none;transform:none;visibility:hidden;transition:bottom .32s cubic-bezier(.32,.72,0,1);
+  clip-path:inset(calc(100% - 68px) calc(100% - 68px) 12px 12px round 28px)}
+#app.sc-open .sc{visibility:visible;opacity:1;transform:none;filter:none;clip-path:inset(0 0 0 0 round var(--r-lg));animation:scOpen .9s both}
+#app.sc-closing .sc{visibility:visible;animation:scClose .6s both}
+@keyframes scOpen{
+  0%{clip-path:inset(calc(100% - 68px) calc(100% - 68px) 12px 12px round 28px);animation-timing-function:cubic-bezier(.3,0,.2,1)}
+  38%{clip-path:inset(calc(100% - 68px) 12px 12px 12px round 28px);animation-timing-function:cubic-bezier(.45,0,.15,1)}
+  100%{clip-path:inset(0 0 0 0 round 24px)}}
+@keyframes scClose{
+  0%{clip-path:inset(0 0 0 0 round 24px);animation-timing-function:cubic-bezier(.55,0,.6,1)}
+  55%{clip-path:inset(calc(100% - 68px) 12px 12px 12px round 28px);animation-timing-function:cubic-bezier(.4,0,.6,1)}
+  100%{clip-path:inset(calc(100% - 68px) calc(100% - 68px) 12px 12px round 28px)}}
+#app .sc :is(.sc-head,.sc-body,.sc-chips){opacity:0;transition:opacity .2s var(--ease)}
+#app.sc-open .sc :is(.sc-head,.sc-body,.sc-chips){opacity:1;transition:opacity .45s var(--ease) .42s}
+#app .sc .sc-form input{transition:opacity .25s var(--ease) .18s}
+#app:not(.sc-open) .sc .sc-form input{opacity:0;transition-delay:0s}
+#app .sc-launch{transition:opacity .25s var(--ease),transform .5s var(--ease),filter .4s var(--ease)}
+#app.sc-open .sc-launch,#app.sc-closing .sc-launch{opacity:0;transform:scale(.9);filter:none;transition-duration:.18s}
+/* the Sweetie mark is the assistant's avatar in the conversation */
+.sc-row{display:flex;align-items:flex-end;gap:8px;max-width:88%;animation:scIn .45s var(--ease) both}
+.sc-row .sc-msg{max-width:none;animation:none}
+.sc-mini{flex:none;width:34px;height:32px;margin-bottom:1px;filter:drop-shadow(0 0 .6px rgba(0,40,30,.45)) drop-shadow(0 2px 6px rgba(0,40,30,.10))}
+.sc-row+.sc-row .sc-mini{visibility:hidden} /* one avatar per run of Sweetie's messages, on the first one */
+.sc-card{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:18px;background:var(--cream-100);box-shadow:var(--hair);font-size:var(--t-body-s);color:var(--green-950)}
+.sc-card b{font-weight:500}
+.sc-card .sc-cl{display:flex;flex-wrap:wrap;gap:6px}
+.sc-card .sc-cl span{height:26px;padding:0 10px;border-radius:13px;background:#DBE4CB;font-size:var(--t-cap);line-height:26px}
+.sc-card .sc-cl span.off{background:transparent;box-shadow:inset 0 0 0 .5px var(--line);color:var(--text-3);text-decoration:line-through}
+.sc-card small{font-size:var(--t-cap);color:var(--text-3)}
+@media (prefers-reduced-motion:reduce){#app.sc-open .sc,#app.sc-closing .sc{animation:none}.dial-ptr{box-shadow:none}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <radialGradient id="glassfill" cx=".5" cy=".52" r=".56"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></radialGradient>
   <radialGradient id="morph-glow" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="95"><stop offset="0" stop-color="#41834F"/><stop offset=".45" stop-color="#95CC62"/><stop offset=".72" stop-color="#C0E396"/><stop offset=".95" stop-color="#F5F3E8"/></radialGradient>
+  <linearGradient id="optglass" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".5" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".26"/></linearGradient>
   <radialGradient id="sweetie-glow" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#41834F"/><stop offset=".49" stop-color="#95CC62"/><stop offset=".70" stop-color="#C0E396"/><stop offset="1" stop-color="#F5F3E8"/></radialGradient>
 </defs></svg>
 
@@ -977,8 +1050,8 @@ svg.cmp-ic :is(path,circle,rect){vector-effect:non-scaling-stroke;stroke-width:v
   <section class="screen on" id="s-start" aria-label="Start with one word">
     <div class="glass" aria-hidden="true"><div class="pane"></div><svg class="rim"><path/></svg></div>
     <div class="picker">
-      <label class="entry"><span class="bar" aria-hidden="true"></span><span class="mirror" aria-hidden="true"></span><span class="sr">Type how you feel or what you need</span><input id="kw" autocomplete="off" spellcheck="false" placeholder="What are you craving?" maxlength="18"></label>
-      <div class="sugs" id="sugs"><ul></ul></div>
+      <label class="entry"><span class="bar" aria-hidden="true"></span><span class="mirror" aria-hidden="true"></span><span class="ph" aria-hidden="true"></span><span class="sr">Type how you feel or what you need</span><input id="kw" autocomplete="off" spellcheck="false" aria-label="What are you craving?" maxlength="18"></label>
+      <div class="dial" id="dial" tabindex="0" role="slider" aria-label="Keyword presets"><div class="dial-track" id="dial-track"></div><span class="dial-ptr" aria-hidden="true"></span></div>
     </div>
     <div class="picked" aria-live="polite"><p class="pk-cap">Picked for</p><p class="pk-word" id="pk-word"></p><button class="pk-change" type="button" id="pk-change">Change word</button></div>
     <div class="opts" id="opts" role="list" aria-label="Suggested bowls"></div>
@@ -1149,9 +1222,6 @@ function hexD(w,h,r,flat=true){
 (function(){
   const g=$('.glass'), d=hexD(633,593,90); $('#dn-hex').setAttribute('d',hexD(96,84));
   $('.pane',g).style.clipPath=`path('${d}')`; $('.pane',g).style.webkitClipPath=`path('${d}')`;
-  { const inner=hexD(633-28,593-28,78), dx=288+14-368, dy=153+14-(412+72+20); let k=0;
-    const dd=inner.replace(/-?\d+(?:\.\d+)?/g,n=>{const v=+n+((k++%2)?dy:dx);return v.toFixed(2);});
-    const sg=$('#sugs'); sg.style.clipPath=`path('${dd}')`; sg.style.webkitClipPath=`path('${dd}')`; }
   const rim=$('svg.rim',g); rim.setAttribute('viewBox','0 0 633 593'); $('path',rim).setAttribute('d',d);
   $$('svg.hexb path').forEach(p=>{p.setAttribute('d',hexD(57,52,9));p.parentNode.setAttribute('viewBox','-1.5 -4 60 60');p.setAttribute('stroke-width','.4')});
   // WK01 Loader/Pool — exact Figma geometry (3 × Polygon, 6 points, corner radius 40, rotated −90°), shown at 1.8×
@@ -1392,57 +1462,72 @@ $('.loc-btn').onclick=()=>{const h=$('#loc-host'); h.classList.add('show'); clea
 bagRender();
 
 /* ═════════════ 01 · START ═════════════ */
-const kw=$('#kw'), sugs=$('#sugs'), ul=$('ul',sugs);
-let sugList=KEYWORDS.slice();
-// smooth carousel: kCur eases toward kTgt every frame; drags follow the finger, flicks coast, then it snaps to a word
-const SLOT=80; let kCur=0, kTgt=0, kVel=0, sugRaf=null, kWheel=null;
-// the thick cursor sits 20 px before the centred text (the question, or what you've typed)
+const kw=$('#kw'), PH=$('.entry .ph'), dialEl=$('#dial'), dialTrack=$('#dial-track');
+/* ── the question types itself in; after a while it is replaced by an example word (and the dial glides to it) ── */
+const QUESTION='What are you craving?', EXAMPLES=['Pre-workout','Cozy','Refreshing','High protein'];
+let phTimer=null, phIdle=true, phRun=0;
+// the thick cursor sits 20 px before the text: the typed word (centred) or the prompt, left-aligned inside its final width so it types in without re-centring
 function placeBar(){ const e=kw.closest('.entry'), m=$('.mirror',e), typed=!!kw.value;
-  m.style.fontSize=typed?getComputedStyle(kw).fontSize:'54px'; m.textContent=typed?kw.value:kw.placeholder;
-  e.style.setProperty('--bar-x',Math.max(0,(e.clientWidth-m.offsetWidth)/2-25)+'px'); }
-function renderSugs(){ placeBar();
-  const q=kw.value.trim().toLowerCase();
-  sugList=q?KEYWORDS.filter(k=>k.toLowerCase().startsWith(q)&&k.toLowerCase()!==q).concat(KEYWORDS.filter(k=>!k.toLowerCase().startsWith(q)&&k.toLowerCase().includes(q))):KEYWORDS.slice();
-  if(!sugList.length) sugList=KEYWORDS.slice(0,3);
-  ul.innerHTML=sugList.map(k=>`<li><button type="button" tabindex="-1">${k}</button></li>`).join('');
-  kCur=kTgt=0; kVel=0; paintSugs();
-}
-const maxOff=()=>Math.max(0,(sugList.length-1)*SLOT);
-function paintSugs(){
-  $$('li',ul).forEach((li,i)=>{
-    const d=(i*SLOT-kCur)/SLOT; // 0 = first slot, negative = scrolled up past it
-    const o=d<0?Math.max(0,.85+d*1.3):Math.max(0,.85-d*.37); // gone before the glass rim
-    const blur=d<0?-d*6:Math.max(0,d-1)*3;
-    const sc=d<0?1+d*.08:1-Math.min(d,3)*.035;
-    li.style.transform=`translateY(${(d*SLOT).toFixed(2)}px) scale(${sc.toFixed(3)})`;
-    li.style.opacity=o.toFixed(3); li.style.filter=blur>.05?`blur(${blur.toFixed(2)}px)`:'none';
-    li.style.visibility=o<.01?'hidden':'visible'; li.style.pointerEvents=o<.3?'none':'';
-  });
-}
-function kTick(){
-  if(!sDrag){ kCur+=(kTgt-kCur)*.16; } // soft, frame-rate-friendly ease
-  paintSugs();
-  if(sDrag||Math.abs(kTgt-kCur)>.1) sugRaf=requestAnimationFrame(kTick); else { kCur=kTgt; paintSugs(); sugRaf=null; }
-}
-const kRun=()=>{ if(!sugRaf) sugRaf=requestAnimationFrame(kTick); };
-const kSnap=x=>{ kTgt=clamp(Math.round(x/SLOT)*SLOT,0,maxOff()); kRun(); };
-let sDrag=null;
-sugs.addEventListener('pointerdown',e=>{sDrag={y:e.clientY,o:kCur,moved:false,id:e.pointerId,t:performance.now(),ly:e.clientY}; kVel=0; kTgt=kCur; kRun();});
-sugs.addEventListener('pointermove',e=>{ if(!sDrag) return; const dy=(e.clientY-sDrag.y)/SCALE;
-  if(!sDrag.moved&&Math.abs(dy)>4){sDrag.moved=true;sugs.classList.add('dragging');sugs.setPointerCapture(sDrag.id);}
-  if(sDrag.moved){ const now=performance.now(), dt=Math.max(8,now-sDrag.t); kVel=kVel*.6+(-(e.clientY-sDrag.ly)/SCALE/dt)*.4; sDrag.t=now; sDrag.ly=e.clientY;
-    let x=sDrag.o-dy; const m=maxOff(); if(x<0) x*=.35; if(x>m) x=m+(x-m)*.35; // soft rubber-band at the ends
-    kCur=kTgt=x; } });
-const sEnd=e=>{ if(!sDrag) return; const moved=sDrag.moved; sDrag=null; sugs.classList.remove('dragging');
-  if(moved) kSnap(kCur+kVel*220); // coast in the flick direction, then settle on a word
-  else { const b=e.target.closest('li button'); if(b){ pickWord(b.textContent); openSuggest(b.textContent); } } };
-sugs.addEventListener('pointerup',sEnd); sugs.addEventListener('pointercancel',()=>{ if(sDrag){sDrag=null;sugs.classList.remove('dragging');kSnap(kCur);} });
-sugs.addEventListener('wheel',e=>{ e.preventDefault(); kTgt=clamp(kTgt+e.deltaY*.5,-30,maxOff()+30); kRun();
-  clearTimeout(kWheel); kWheel=setTimeout(()=>kSnap(kTgt),120); },{passive:false});
-function pickWord(w){ kw.value=w; renderSugs(); kw.focus({preventScroll:true}); }
-kw.addEventListener('input',renderSugs); document.fonts&&document.fonts.ready.then(placeBar);
-kw.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();startNext();} if(e.key==='ArrowDown'&&sugList[0]){e.preventDefault();pickWord(sugList[0]);}});
-renderSugs();
+  m.classList.toggle('ph-m',!typed); m.style.fontSize=typed?getComputedStyle(kw).fontSize:''; m.textContent=typed?kw.value:(PH.dataset.full||QUESTION);
+  const left=Math.max(0,(e.clientWidth-m.offsetWidth)/2); PH.style.left=left+'px';
+  e.style.setProperty('--bar-x',Math.max(0,left-25)+'px'); PH.classList.toggle('gone',typed); }
+function phStop(){ phIdle=false; phRun++; clearTimeout(phTimer); }
+function phStart(){ if(kw.value) return; phIdle=true; const run=++phRun, rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(rm){ PH.dataset.full=QUESTION; PH.textContent=QUESTION; placeBar(); return; }
+  const live=()=>run===phRun&&!kw.value, sleep=ms=>new Promise(r=>{phTimer=setTimeout(r,ms)});
+  const type=async(t,ex)=>{ PH.dataset.full=t; PH.classList.toggle('ex',ex); PH.textContent=''; placeBar(); for(let i=1;i<=t.length;i++){ if(!live()) return false; PH.textContent=t.slice(0,i); await sleep(i===1?90:52+Math.random()*40); } return true; };
+  const erase=async()=>{ while(PH.textContent){ if(!live()) return false; PH.textContent=PH.textContent.slice(0,-1); await sleep(24); } return true; };
+  (async()=>{ let n=0;
+    while(live()){
+      if(!await type(QUESTION,false)) return; await sleep(3600); if(!live()||!await erase()) return; await sleep(260);
+      const ex=EXAMPLES[n++%EXAMPLES.length]; dialTo(DIAL.indexOf(ex),true);
+      if(!await type(ex,true)) return; await sleep(2600); if(!live()||!await erase()) return; await sleep(260);
+    } })(); }
+/* ── keyword dial: one word in the glass; slide the dial left / right to step through presets ── */
+const DIAL=['Energetic','Pre-workout','Fresh','Refreshing','Citrusy','Balanced','High protein','Light','Comforting','Cozy','Spicy','Crunchy'];
+const STEP=100, MINOR=6, WR=250, WTOP=22; let dCur=0, dTgt=0, dIdx=-1, dRaf=null, dDrag=null, dVel=0, dWheel=null; // WR = wheel radius, WTOP = its rim's top
+const TICKS=[]; for(let k=0;k<=(DIAL.length-1)*MINOR;k++){ const el=document.createElement('i'); el.className='dial-tick'+(k%MINOR?'':' major'); dialTrack.appendChild(el); TICKS.push({el,x:k*STEP/MINOR,major:!(k%MINOR)}); }
+const dMax=()=>(DIAL.length-1)*STEP;
+function dPaint(){
+  for(const t of TICKS){ const a=(t.x-dCur)/WR; // angle round the wheel; 0 = the top
+    if(Math.abs(a)>1.05){ t.el.style.opacity=0; continue; }
+    const c=Math.max(0,1-Math.pow(Math.abs(a)/1.05,2)), near=Math.max(0,1-Math.abs(t.x-dCur)/STEP);
+    t.el.style.top=(WTOP+WR)+'px';
+    t.el.style.transform=`translateX(-50%) rotate(${(a*57.2958).toFixed(2)}deg) translateY(${-WR+(t.major?-3:0)}px) scale(${t.major?(1+near*.6).toFixed(3):(.55+.45*c).toFixed(3)})`; if(t.major) t.el.style.setProperty('--g',near.toFixed(3));
+    t.el.style.opacity=(c*(t.major?.5+.5*near:.5)).toFixed(3); }
+  const i=clamp(Math.round(dCur/STEP),0,DIAL.length-1);
+  if(i!==dIdx){ dIdx=i; dialEl.setAttribute('aria-valuenow',i); dialEl.setAttribute('aria-valuetext',DIAL[i]);
+    if(!phIdle) setWord(DIAL[i]); } }
+function dTick(){ if(!dDrag) dCur+=(dTgt-dCur)*.14; dPaint();
+  if(dDrag||Math.abs(dTgt-dCur)>.2) dRaf=requestAnimationFrame(dTick); else { dCur=dTgt; dPaint(); dRaf=null; } }
+const dRun=()=>{ if(!dRaf) dRaf=requestAnimationFrame(dTick); };
+function dialTo(i,quiet){ if(i<0) return; if(!quiet) phStop(); dTgt=clamp(i,0,DIAL.length-1)*STEP; dRun(); }
+function setWord(w){ if(kw.value===w) return; kw.value=w; placeBar(); kw.classList.remove('word-swap'); void kw.offsetWidth; kw.classList.add('word-swap'); }
+dialEl.addEventListener('pointerdown',e=>{ phStop(); dDrag={x:e.clientX,o:dCur,moved:false,id:e.pointerId,t:performance.now(),lx:e.clientX}; dVel=0; dTgt=dCur; dRun(); });
+dialEl.addEventListener('pointermove',e=>{ if(!dDrag) return; const dx=(e.clientX-dDrag.x)/(window.SCALE||1);
+  if(!dDrag.moved&&Math.abs(dx)>3){ dDrag.moved=true; dialEl.classList.add('dragging'); dialEl.setPointerCapture(dDrag.id); }
+  if(dDrag.moved){ const now=performance.now(), dt=Math.max(8,now-dDrag.t); dVel=dVel*.6+(-(e.clientX-dDrag.lx)/(window.SCALE||1)/dt)*.4; dDrag.t=now; dDrag.lx=e.clientX;
+    let x=dDrag.o-dx; const m=dMax(); if(x<0) x*=.35; if(x>m) x=m+(x-m)*.35; dCur=dTgt=x; } });
+const dEnd=e=>{ if(!dDrag) return; const moved=dDrag.moved; dDrag=null; dialEl.classList.remove('dragging');
+  if(moved) dialTo(Math.round((dCur+dVel*200)/STEP));
+  else { const r=dialEl.getBoundingClientRect(), f=(e.clientX-r.left)/r.width; // a tap: left side steps back, right side forward, the middle takes the word
+    if(f<.4) dialTo(dIdx-1); else if(f>.6) dialTo(dIdx+1); else { dialTo(dIdx); setWord(DIAL[dIdx]); } } };
+dialEl.addEventListener('pointerup',dEnd); dialEl.addEventListener('pointercancel',()=>{ if(dDrag){ dDrag=null; dialEl.classList.remove('dragging'); dialTo(Math.round(dCur/STEP)); } });
+dialEl.addEventListener('wheel',e=>{ e.preventDefault(); phStop(); const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+  dTgt=clamp(dTgt+d*.6,-30,dMax()+30); dRun(); clearTimeout(dWheel); dWheel=setTimeout(()=>dialTo(Math.round(dTgt/STEP)),120); },{passive:false});
+dialEl.addEventListener('keydown',e=>{ const k={ArrowLeft:-1,ArrowRight:1,ArrowUp:-1,ArrowDown:1}[e.key];
+  if(k){ e.preventDefault(); dialTo(dIdx+k); } if(e.key==='Enter'){ e.preventDefault(); startNext(); } });
+dialEl.setAttribute('aria-valuemin',0); dialEl.setAttribute('aria-valuemax',DIAL.length-1);
+dPaint();
+// typing stops the prompt animation; a typed word that is a preset turns the dial to it
+function renderSugs(){ if(kw.value){ phStop(); const i=DIAL.findIndex(w=>w.toLowerCase()===kw.value.trim().toLowerCase()); if(i>=0){ dTgt=i*STEP; dRun(); } }
+  placeBar(); }
+function pickWord(w){ phStop(); kw.value=w; renderSugs(); kw.focus({preventScroll:true}); }
+kw.addEventListener('input',renderSugs);
+kw.addEventListener('blur',()=>setTimeout(()=>{ if(!kw.value&&!phIdle&&document.activeElement!==kw) phStart(); },1500));
+document.fonts&&document.fonts.ready.then(placeBar);
+kw.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();startNext();}});
+phStart();
 // smooth hand-off: the morph eases from wherever it is to the hexagon while the sage fill and the label cross-fade
 // ── Morph loader: one shape — small circle → bigger circle → rounded Sweetie hexagon, and back ──
 const MORPH={N:180,R:90,loop:3200}; // one breath: inhale + exhale
@@ -1493,21 +1578,21 @@ function openSuggest(word){
   const list=own?[[W,PRESETS[main].tagline,main]]:[];
   for(let n=0;list.length<6;n++){ const k=keys[n%keys.length], nm=OPTNAMES[k][Math.floor(n/keys.length)%2]; if(!list.some(x=>x[0]===nm[0])) list.push([nm[0],nm[1],k]); }
   $('#pk-word').textContent='“'+word.toLowerCase()+'”';
-  const hex=(x,y,i,cls,label,data)=>`<button class="opt${cls}" type="button" ${data} style="left:${x}px;top:${y}px;--i:${i};--dx:${STAGE_C[0]-x}px;--dy:${STAGE_C[1]-y}px"><svg viewBox="0 0 240 220" aria-hidden="true"><path d="${HX}"/></svg><span>${label}</span></button>`;
+  const hex=(x,y,i,cls,label,data)=>`<button class="opt${cls}" type="button" ${data} style="left:${x}px;top:${y}px;--i:${i};--dx:${STAGE_C[0]-x}px;--dy:${STAGE_C[1]-y}px"><i class="pane" style="clip-path:path('${HX}')"></i><svg viewBox="0 0 240 220" aria-hidden="true"><path d="${HX}"/></svg><span>${label}</span></button>`;
   const others=KEYWORDS.filter(k=>k.toLowerCase()!==word.toLowerCase());
   $('#opts').innerHTML=list.map(([nm,tag,k],i)=>hex(RING[i][0],RING[i][1],CW[i],'',nm,`role="listitem" data-name="${nm}" data-k="${k}" aria-label="${nm} bowl, ${tag}"`)).join('')
     +OUTER.map(([x,y],i)=>hex(x,y,i,' far',others[i%others.length],'tabindex="-1" aria-hidden="true"')).join('');
   kw.blur(); requestAnimationFrame(()=>requestAnimationFrame(()=>S.classList.add('suggest')));
 }
 function closeSuggest(){ const S=$('#s-start'); S.classList.remove('suggest','choosing'); }
-$('#pk-change').onclick=()=>{ closeSuggest(); kw.value=''; renderSugs(); setTimeout(()=>kw.focus({preventScroll:true}),500); };
+$('#pk-change').onclick=()=>{ closeSuggest(); setTimeout(()=>kw.focus({preventScroll:true}),500); }; // keep the word: the dial or the keyboard changes it
 $('#opts').addEventListener('click',async e=>{ const o=e.target.closest('.opt:not(.far)'); if(!o||busy) return; busy=true; const S=$('#s-start');
   o.classList.add('chosen'); S.classList.add('choosing'); await wait(700);
   await runPool(S); buildBowl(o.dataset.name,o.dataset.k); go('builder');
   setTimeout(()=>{ S.classList.remove('loading'); closeSuggest(); busy=false; },900); });
 function startNext(){
   if(busy) return;
-  const word=kw.value.trim()||sugList[clamp(Math.round(kCur/SLOT),0,sugList.length-1)]||'Fresh'; // typed word, else the suggestion scrolled to the top
+  const word=kw.value.trim()||DIAL[dIdx]||'Fresh'; // the word in the glass, else the word the dial points at
   openSuggest(word);
 }
 $('#next').onclick=startNext;
@@ -2576,19 +2661,38 @@ function route(){
     orders:['Looking for a past bowl? Tap Reorder on any order, or tell me what you’re craving today.',['Something warm','High protein']],
     bag:['Anything else before you check out? Tell me what you’re craving and I’ll find a bowl.',['Something warm','Light and fresh']]};
   let lastCtx=null;
-  const say=(t,who='bot')=>{ const m=document.createElement('p'); m.className='sc-msg '+who; m.textContent=t; B.appendChild(m); B.scrollTop=B.scrollHeight; return m; };
-  const typing=()=>{ const m=document.createElement('p'); m.className='sc-msg bot'; m.innerHTML='<span class="typing"><i></i><i></i><i></i></span>'; B.appendChild(m); B.scrollTop=B.scrollHeight; return m; };
+  // Sweetie's messages carry the sweetie mark as an avatar (once per run of messages); yours are plain bubbles
+  const AV='<img class="sc-mini" src="assets/sweetie-mark-cream.png" alt="">';
+  const row=html=>{ const r=document.createElement('div'); r.className='sc-row'; r.innerHTML=AV+html; B.appendChild(r); B.scrollTop=B.scrollHeight; return r; };
+  const say=(t,who='bot')=>{ if(who==='bot'){ const r=row('<p class="sc-msg bot"></p>'); $('.sc-msg',r).textContent=t; return r; }
+    const m=document.createElement('p'); m.className='sc-msg '+who; m.textContent=t; B.appendChild(m); B.scrollTop=B.scrollHeight; return m; };
+  const typing=()=>row('<p class="sc-msg bot"><span class="typing"><i></i><i></i><i></i></span></p>');
+  // a small summary card under Sweetie's reply: what changed in the bowl, and the new price
+  const snap=()=>Object.fromEntries(allItems().map(i=>[i.name,i.v]));
+  function changeCard(before){ const after=snap(), ch=[];
+    for(const n of new Set([...Object.keys(before),...Object.keys(after)])){ const a=before[n]||0, b=after[n]||0; if(a===b) continue;
+      ch.push(b===0?`<span class="off">${n}</span>`:`<span>${n} · ${SHORT[b]}</span>`); }
+    if(!ch.length) return;
+    const items=allItems().filter(i=>i.v>0).map(i=>[i.name,i.v]);
+    row(`<div class="sc-card"><b>${state.bowlName||'Your bowl'}</b><div class="sc-cl">${ch.join('')}</div><small>${kcalOf(items)} cal · ${money(priceOf(items))}</small></div>`); }
   function context(){ const sc=app.dataset.screen, c=CTX[sc]||CTX.start;
     if(lastCtx!==sc){ lastCtx=sc; say(c[0]); }
     CH.innerHTML=c[1].map(t=>`<button type="button">${t}</button>`).join(''); }
-  function open(){ context(); app.classList.add('sc-open'); SC.setAttribute('aria-hidden','false'); L.setAttribute('aria-expanded','true'); $('.b',L).classList.remove('on'); }
-  function close(){ app.classList.remove('sc-open'); SC.setAttribute('aria-hidden','true'); L.setAttribute('aria-expanded','false'); IN.blur(); }
+  // opening: the round button stretches into the chat's input pill, then the card rises out of it (CSS scOpen); closing runs it back
+  let closeT=null;
+  function open(){ context(); clearTimeout(closeT); app.classList.remove('sc-closing'); app.classList.add('sc-open'); SC.setAttribute('aria-hidden','false'); L.setAttribute('aria-expanded','true'); $('.b',L).classList.remove('on'); }
+  function close(){ if(!app.classList.contains('sc-open')) return; app.classList.remove('sc-open'); app.classList.add('sc-closing'); SC.setAttribute('aria-hidden','true'); L.setAttribute('aria-expanded','false'); IN.blur();
+    clearTimeout(closeT); closeT=setTimeout(()=>app.classList.remove('sc-closing'),620); }
   L.onclick=open; $('#sc-x').onclick=close;
   addEventListener('keydown',e=>{ if(e.key==='Escape'&&app.classList.contains('sc-open')) close(); });
   async function send(text){ text=text.trim(); if(!text) return; say(text,'me'); const t=typing(); await wait(700);
     const sc=app.dataset.screen;
-    if(sc==='builder'){ // the composer's adjust engine does the work; its reply becomes Sweetie's
-      $('#adjust-in').value=text; $('#adjust').requestSubmit(); await wait(140); t.remove(); say($('#reply').textContent||'Done.');
+    if(sc==='builder'){ // the builder's adjust engine does the work; its reply becomes Sweetie's, with a card of what changed
+      const before=snap(); $('#adjust-in').value=text; $('#adjust').requestSubmit(); await wait(140); t.remove(); say($('#reply').textContent||'Done.'); changeCard(before);
+    } else if(findIng(text)&&!/craving|feel/i.test(text)){ // ingredients named anywhere else: start a custom bowl with them in the builder
+      t.remove(); say('Let’s build it. I’m starting a custom bowl with that in it.'); await wait(900);
+      buildBowl('Custom','fresh'); lastCtx='builder'; go('builder'); await wait(500); const before=snap(); $('#adjust-in').value=text; $('#adjust').requestSubmit(); await wait(160);
+      say($('#reply').textContent||'Done.'); changeCard(before);
     } else { // a craving anywhere else: pick bowls for it on Start
       const w=text.replace(/^(i want|i'm|im|i am|something|feeling)\s+/i,'').replace(/[.!?]+$/,'').slice(0,18);
       t.remove(); say(`Here are a few bowls picked for “${w.toLowerCase()}.”`); await wait(700); close();
