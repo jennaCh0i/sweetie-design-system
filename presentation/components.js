@@ -23,7 +23,7 @@ window.SWEETIE_COMPONENTS = [
  {week:2, label:'Badges & tooltips', title:'Store tooltip', tone:'Serene',
   desc:'The location pill tells you how far the store is and when it closes. Tooltips rise slowly and fade, never pop.',
   interaction:'Hover', where:'Nav · every screen',
-  setup:"$('#loc-host').classList.add('show')", wait:900, focus:'#loc-host, #loc-tip', pad:22},
+  setup:"go('orders');$('#s-orders').style.visibility='hidden';$('#loc-host').classList.add('show')", wait:1400, focus:'#loc-host, #loc-tip', pad:22},
  {week:3, label:'Selectors', title:'Notification switches', tone:'Serene',
   desc:'Switches in the profile sheet. The Sweetie gradient fades into the track and the knob glides across, slow and calm.',
   interaction:'Tap', where:'Profile sheet',
