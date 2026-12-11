@@ -6,19 +6,19 @@
 <title>Sweetie · Final · Advanced Interface</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
 <style>
 :root{
   --green-950:#00473D; --green-700:#41834F; --green-400:#95CC62; --green-200:#C0E396; --green-100:#DBE4CB;
   --cream-50:#F9F6E6; --cream-100:#F5F3E8; --cream-200:#EBE5DC;
-  --page:#FFFFFF; --tile:#F4F4F4; --ink:#1A1A1A; --muted:#6F6F6B; --line:#E3E3DF; --track:#DCDCD8;
+  --page:#FFFFFF; --tile:#F4F4F4; --ink:#1A1A1A; --muted:#9A9A9A; --dark:#3A3A3A; --line:#E3E3DF; --track:#DCDCD8;
   --ease:cubic-bezier(.45,0,.2,1); --glide:cubic-bezier(.32,.72,0,1);
   --card:clamp(260px,29vw,440px); --gap:clamp(18px,2vw,32px); --edge:clamp(20px,5vw,92px);
   color-scheme:light;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{background:var(--page);color:var(--ink);font-family:"Geist Mono",ui-monospace,monospace;-webkit-font-smoothing:antialiased;letter-spacing:0;overflow:hidden}
+body{background:var(--page);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:0;overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--green-950);outline-offset:3px}
@@ -32,8 +32,8 @@ a{color:inherit;text-decoration:none}
 .row::-webkit-scrollbar{display:none}
 .row.drag{cursor:grabbing;scroll-snap-type:none}
 .item{flex:0 0 var(--card);scroll-snap-align:start;text-align:left}
-.item .lbl{display:flex;align-items:baseline;gap:10px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--green-950);margin:0 0 14px 4px;letter-spacing:-.01em}
-.item .lbl b{font-variant-numeric:tabular-nums;font-weight:400;font-size:11px;letter-spacing:.06em;color:var(--green-700)}
+.item .lbl{display:flex;align-items:baseline;gap:8px;font-size:15px;color:var(--muted);margin:0 0 12px 4px;letter-spacing:-.03em}
+.item .lbl b{font-weight:500;color:var(--dark)}
 .item .sq{display:grid;place-items:center;width:var(--card);height:var(--card);overflow:hidden;background:var(--tile);border-radius:32px;position:relative}
 .item img{width:66%;height:66%;object-fit:cover;display:block;border-radius:22px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 18px 40px -18px rgba(0,0,0,.22);transition:transform .9s var(--ease);pointer-events:none}
 .item .chips{position:absolute;left:50%;bottom:14px;transform:translate(-50%,6px);display:flex;gap:4px;padding:3px;border-radius:40px;background:var(--green-100);opacity:0;transition:opacity .45s var(--ease),transform .45s var(--ease)!important;transition:opacity .35s var(--ease)}
@@ -69,12 +69,12 @@ a{color:inherit;text-decoration:none}
 .x{position:absolute;right:20px;top:20px;z-index:2;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--green-950);background:#fff;transition:background .4s var(--ease)}
 .x:hover{background:var(--green-100)}
 .x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
-.side .num{font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--green-700)}
-.side h2{margin-top:10px;font-weight:400;font-size:24px;letter-spacing:-.02em;text-transform:none;line-height:1.05;color:var(--green-950)}
-.side p{margin-top:10px;font-size:13px;font-weight:400;line-height:1.55;color:#595959}
-.rows{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;border-top:1px solid rgba(0,71,61,.12)}
-.rows div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font-size:12px!important;border-bottom:1px solid rgba(0,71,61,.12);font-size:14px;color:var(--green-950)}
-.rows span{color:#595959;font-weight:400;text-align:right}
+.side .num{font-size:14px;letter-spacing:-.03em;color:var(--muted)}
+.side h2{margin-top:6px;font-weight:500;font-size:26px;letter-spacing:-.03em;line-height:1.1;color:var(--dark)}
+.side p{margin-top:10px;font-size:15px;font-weight:400;line-height:1.5;letter-spacing:-.01em;color:var(--muted)}
+.rows{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;border-top:1px solid rgba(0,0,0,.08)}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(0,0,0,.08);font-size:14px;letter-spacing:-.01em;color:var(--dark)}
+.rows span{color:var(--muted);font-weight:400;text-align:right}
 .nav{display:flex;gap:8px}
 .nav button{flex:0 0 48px;height:48px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);display:grid;place-items:center;color:var(--green-950);transition:background .45s var(--ease)}
 .nav button:hover{background:var(--green-100)}
@@ -132,7 +132,7 @@ const slug=c=>isWk(c)?'week-'+c.week:'final';
 /* ── cards ── */
 const row=$('#row');
 row.innerHTML=C.map((c,i)=>`<button class="item" data-i="${i}" aria-label="${esc((isWk(c)?'Week '+c.week:'Final')+', '+c.label+': open spec')}">
-  <span class="lbl"><b>${isWk(c)?'WK'+String(c.week).padStart(2,'0'):'FINAL'}</b>${esc(c.label)}</span>
+  <span class="lbl"><b>${isWk(c)?'Week '+c.week:'Final'}</b>${esc(c.label)}</span>
   <span class="sq"><span class="chips"><span>${esc(c.title)}</span><span>${esc(c.interaction.split(' · ')[0])}</span></span><img src="cards/${String(i+1).padStart(2,'0')}.webp" alt="" ${i<4?'':'loading="lazy"'}></span></button>`).join('')+'<span class="tail"></span>';
 
 /* progress: one small hexagon per card, filled while the card is in view */
@@ -178,7 +178,7 @@ function load(i){
   f.src='../app/index.html?embed';
 }
 function fill(c){
-  $('#sp-wk').textContent=(isWk(c)?'Week '+String(c.week).padStart(2,'0'):'Final')+' · '+c.label;
+  $('#sp-wk').textContent=(isWk(c)?'Week '+c.week:'Final')+' · '+c.label;
   $('#sp-title').textContent=c.title;
   $('#sp-desc').textContent=c.desc;
   $('#sp-rows').innerHTML=[['Interaction',c.interaction],['Component',c.label],['Tone',c.tone],['Where',c.where]]
