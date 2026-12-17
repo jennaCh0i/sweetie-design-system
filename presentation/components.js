@@ -54,7 +54,7 @@ window.SWEETIE_COMPONENTS = [
   setup:"buildBowl('Refreshing');go('builder')", wait:1400, focus:'header.nav', pad:0, wide:true},
  {week:10, label:'Text input', title:'What are you craving?', tone:'Serene',
   desc:'One word starts the order. A big glass bowl breathes in and out while the question types itself in, then swaps to an example. Swipe left or right to change the word in the middle, or type your own, then tap the bowl.',
-  interaction:'Type', where:'Start',
+  interaction:'Swipe', where:'Start',
   setup:"", wait:1200, focus:'#s-start .glass', pad:14},
  {week:'Final', label:'One word, six bowls', title:'Bowl ring', tone:'Serene',
   desc:'After pre-final feedback, Start and Discover became one place. Pick a word and six bowls open around it.',
