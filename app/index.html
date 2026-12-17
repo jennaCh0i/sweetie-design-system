@@ -1065,6 +1065,9 @@ svg.cmp-ic :is(path,circle,rect){vector-effect:non-scaling-stroke;stroke-width:v
 @keyframes breathe{0%,100%{--br:0;transform:scale(1)}45%,55%{--br:1;transform:scale(1.025)}}
 #s-start .entry:focus-within~*,#s-start .glass:has(~.picker .entry:focus-within){animation-duration:6s}
 @media (prefers-reduced-motion:reduce){#s-start .glass{animation:none}}
+/* the big bowl sits in the exact middle of the screen on both iPad sizes; after Next it moves to the ring's centre */
+#s-start:not(.suggest) :is(.glass,.picker){translate:0 calc(var(--xh) / 2 - 32.5px)}
+#s-start :is(.glass,.picker){transition-property:transform,scale,translate,opacity,filter!important}
 </style>
 </head>
 <body>
