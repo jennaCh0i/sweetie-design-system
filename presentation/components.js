@@ -49,7 +49,7 @@ window.SWEETIE_COMPONENTS = [
   interaction:'Tap · Press', where:'Bag · in-store kiosk',
   setup:"seedBag();go('bag')", wait:1800, focus:'#co .k-sec:first-of-type', pad:16},
  {week:9, label:'Navigation', title:'Nav bar & back', tone:'Serene',
-  desc:'No bar, just capsules. Back, store, bag and account are dark green pills joined by soft necks. It hides on Start and drops in at the builder. Back walks your own path.',
+  desc:'A soft glossy cream bar with back, store, bag and account. It hides on Start and drops in at the builder. Back walks your own path.',
   interaction:'Tap', where:'Every screen',
   setup:"buildBowl('Refreshing');go('builder')", wait:1400, focus:'header.nav', pad:0, wide:true},
  {week:10, label:'Text input', title:'What are you craving?', tone:'Serene',

@@ -1026,27 +1026,6 @@ svg.cmp-ic :is(path,circle,rect){vector-effect:non-scaling-stroke;stroke-width:v
 .pool .num{font-style:normal;font-size:15px;font-weight:600;color:#E8F1D9;font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .pool.done .orb{animation:none;--core:38%}
 @media (prefers-reduced-motion:reduce){.pool .orb{animation:none}}
-/* nav: no bar. Each control is a dark green capsule, and neighbours are joined by a soft neck */
-.nav{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0 22px}
-.nav-l,.nav-r{gap:0}
-.nav-l>*,.nav-r>*{position:relative}
-.nav :is(.logo,.circ,.loc-btn,.status,#bag,#prof){--shell:#0D4A3F;height:56px;min-width:56px;border-radius:999px;place-items:center;padding:0;color:#E8F1D9;box-shadow:0 10px 24px -14px rgba(0,40,30,.55);
-  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 50%),var(--shell);outline:1px solid rgba(232,241,217,.16);outline-offset:-7px;transition:outline-color .3s var(--ease),color .3s var(--ease)}
-.nav :is(.logo,.circ,#bag,#prof){width:56px}
-.nav .logo{--d:grid}
-.nav .logo img{width:26px;height:26px;content:url(assets/sweetie-mark-cream.png);object-fit:contain}
-.nav :is(.logo,.circ,.loc-btn,#bag,#prof):hover{outline-color:rgba(232,241,217,.42);color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 50%),var(--shell)}
-.nav #loc-host .loc-btn{width:auto;display:inline-flex;gap:12px;padding:0 28px 0 24px;font-size:var(--t-body-s)}
-.nav .loc-btn svg{stroke:rgba(232,241,217,.6)}
-#app .nav .status{padding:0 26px}
-.nav .status svg{color:rgba(232,241,217,.6)}
-.nav .bag-b{background:var(--green-400);color:var(--green-950);box-shadow:none;right:8px;top:8px}
-.nav .bag-b.dot{box-shadow:0 0 0 2px #0D4A3F}
-.nav .j{margin-left:10px}
-.nav .j::after{content:"";position:absolute;left:-16px;top:50%;width:22px;height:28px;margin-top:-14px;transform:none;background:#0D4A3F;pointer-events:none;
-  -webkit-mask:radial-gradient(circle at 50% -6px,transparent 13.5px,#000 14px),radial-gradient(circle at 50% calc(100% + 6px),transparent 13.5px,#000 14px);-webkit-mask-composite:source-in;
-  mask:radial-gradient(circle at 50% -6px,transparent 13.5px,#000 14px),radial-gradient(circle at 50% calc(100% + 6px),transparent 13.5px,#000 14px);mask-composite:intersect}
-
 /* ═════════════ Dec 17 · Start: one big breathing bowl (no dial) ═════════════ */
 @property --br{syntax:'<number>';inherits:true;initial-value:0}
 #s-start .dial{display:none}
@@ -1327,9 +1306,6 @@ function hexD(w,h,r,flat=true){
     pool._cnt=requestAnimationFrame(step); };
   const _reset=poolReset; poolReset=function(pool,label){ _reset(pool,label); count(pool); };
   const _settle=poolSettle; poolSettle=async function(pool,label){ const p=_settle(pool,label); setTimeout(()=>{cancelAnimationFrame(pool._cnt); $('.num',pool).textContent='100';},400); return p; };
-  // join each visible nav control to the one before it
-  const join=()=>$$('.nav-l,.nav-r').forEach(g=>{ let first=true; [...g.children].forEach(c=>{ const on=getComputedStyle(c).display!=='none'; c.classList.toggle('j',on&&!first); if(on) first=false; }); });
-  new MutationObserver(join).observe(app,{attributes:true,attributeFilter:['class','data-screen']}); join();
 })();
 
 /* ═════════════ Device fit ═════════════ */
