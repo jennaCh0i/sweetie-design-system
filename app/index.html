@@ -960,6 +960,7 @@ svg.cmp-ic :is(path,circle,rect){vector-effect:non-scaling-stroke;stroke-width:v
 .entry .ph.gone{opacity:0}
 .entry .bar{transition:left .45s var(--ease)}
 .entry .mirror.ph-m{font-size:54px;font-weight:300}
+.entry .ph:not(.ex),.entry .mirror.ph-m.ph-q{font-size:42px} /* the question sits a step smaller than the words */
 .sugs{display:none}
 
 /* keyword dial: one word in the glass; below it, a wordless wheel. Only its edge shows: ticks curve away and fade like a knob
@@ -1566,7 +1567,7 @@ const QUESTION='What are you craving?', EXAMPLES=['Pre-workout','Cozy','Refreshi
 let phTimer=null, phIdle=true, phRun=0;
 // the thick cursor sits 20 px before the text: the typed word (centred) or the prompt, left-aligned inside its final width so it types in without re-centring
 function placeBar(){ const e=kw.closest('.entry'), m=$('.mirror',e), typed=!!kw.value;
-  m.classList.toggle('ph-m',!typed); m.style.fontSize=typed?getComputedStyle(kw).fontSize:''; m.textContent=typed?kw.value:(PH.dataset.full||QUESTION);
+  m.classList.toggle('ph-m',!typed); m.classList.toggle('ph-q',!typed&&!PH.classList.contains('ex')); m.style.fontSize=typed?getComputedStyle(kw).fontSize:''; m.textContent=typed?kw.value:(PH.dataset.full||QUESTION);
   const left=Math.max(0,(e.clientWidth-m.offsetWidth)/2); PH.style.left=left+'px';
   e.style.setProperty('--bar-x',Math.max(0,left-25)+'px'); PH.classList.toggle('gone',typed); }
 function phStop(){ phIdle=false; phRun++; clearTimeout(phTimer); }
