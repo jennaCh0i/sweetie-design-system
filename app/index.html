@@ -1089,7 +1089,7 @@ svg.cmp-ic :is(path,circle,rect){vector-effect:non-scaling-stroke;stroke-width:v
 .kw-side:hover{opacity:1}
 .kw-side.swap b{animation:kwSide .45s var(--ease)}
 @keyframes kwSide{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}
-#s-start.suggest .kw-side,#s-start.loading .kw-side{opacity:0;filter:blur(6px);pointer-events:none}
+#s-start.intro .kw-side,#s-start.suggest .kw-side,#s-start.loading .kw-side{opacity:0;filter:blur(6px);pointer-events:none}
 #s-start .glass{cursor:grab;touch-action:pan-y}
 #s-start.swiping .glass{cursor:grabbing}
 /* the word slides in from the side you swiped toward */
@@ -2823,10 +2823,11 @@ document.documentElement.style.setProperty('--hxmask',`url("data:image/svg+xml,$
 
 /* Start: swipe or tap the side words to change the word in the middle; tap the bowl (or press Enter) to go on */
 { const S=$('#s-start'), G=$('#s-start .glass'), P=$('#kw-prev'), N=$('#kw-next'), L=DIAL.length;
-  const sides=()=>{ const i=dIdx<0?0:dIdx; $('b',P).textContent=DIAL[(i-1+L)%L]; $('b',N).textContent=DIAL[(i+1)%L];
+  const onQ=()=>phIdle&&!kw.value&&PH.dataset.full===QUESTION; // the question is showing: the side words are the two ends of the list
+  const sides=()=>{ const i=dIdx<0?0:dIdx, q=onQ(); $('b',P).textContent=DIAL[q?L-1:(i-1+L)%L]; $('b',N).textContent=DIAL[q?0:(i+1)%L];
     [P,N].forEach(b=>{ b.classList.remove('swap'); void b.offsetWidth; b.classList.add('swap'); }); };
-  const step=d=>{ phStop(); const i=((dIdx<0?0:dIdx)+d+L)%L; kw.classList.remove('slide-l','slide-r'); void kw.offsetWidth;
-    dCur=dTgt=i*STEP; dPaint(); kw.classList.remove('word-swap'); kw.classList.add(d>0?'slide-l':'slide-r'); sides(); };
+  const step=d=>{ const q=onQ(); phStop(); S.classList.remove('intro'); const i=q?(d>0?0:L-1):((dIdx<0?0:dIdx)+d+L)%L; kw.classList.remove('slide-l','slide-r'); void kw.offsetWidth;
+    dCur=dTgt=i*STEP; dPaint(); if(kw.value!==DIAL[i]) setWord(DIAL[i]); kw.classList.remove('word-swap'); kw.classList.add(d>0?'slide-l':'slide-r'); sides(); };
   const _sw=setWord; setWord=function(w){ _sw(w); sides(); };
   P.onclick=()=>step(-1); N.onclick=()=>step(1);
   let sw=null;
@@ -2837,6 +2838,8 @@ document.documentElement.style.setProperty('--hxmask',`url("data:image/svg+xml,$
     else if(Math.abs(dx)<6&&Math.abs(dy)<6&&kw.value.trim()) startNext(); });
   addEventListener('keydown',e=>{ if(app.dataset.screen!=='start'||S.classList.contains('suggest')||document.activeElement===kw&&kw.value&&!phIdle) return;
     if(e.key==='ArrowLeft'){ e.preventDefault(); step(-1); } if(e.key==='ArrowRight'){ e.preventDefault(); step(1); } });
+  S.classList.add('intro'); setTimeout(()=>{ S.classList.remove('intro'); sides(); },2400);
+  new MutationObserver(()=>{ if(onQ()) sides(); }).observe(PH,{attributes:true,attributeFilter:['data-full']});
   sides(); }
 </script>
 </body>
