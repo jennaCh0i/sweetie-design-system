@@ -16,8 +16,8 @@ window.sweetieRegion=function(doc,c){
   return {x:Math.round(x),y:Math.round(y),w:Math.round(w),h:Math.round(h)};
 };
 window.SWEETIE_COMPONENTS = [
- {week:1, label:'Loaders', title:'Pool loader', tone:'Serene',
-  desc:'Finding your bowl. One shape breathes from a small circle into the rounded Sweetie hexagon, twice, then rests on “Bowl ready”.',
+ {week:1, label:'Loaders', title:'Orb loader', tone:'Serene',
+  desc:'Finding your bowl. A round orb with a dark core and a pale ring breathes while the count runs to 100, then rests on “Bowl ready”.',
   interaction:'Watch', where:'Start → Next',
   setup:"runPool($('#s-start'))", wait:1400, focus:'#s-start .pool', w:420, h:420, replay:true},
  {week:2, label:'Badges & tooltips', title:'Store tooltip', tone:'Serene',
@@ -49,13 +49,13 @@ window.SWEETIE_COMPONENTS = [
   interaction:'Tap · Press', where:'Bag · in-store kiosk',
   setup:"seedBag();go('bag')", wait:1800, focus:'#co .k-sec:first-of-type', pad:16},
  {week:9, label:'Navigation', title:'Nav bar & back', tone:'Serene',
-  desc:'A translucent cream nav that sits under the iPad status bar. Back walks your own path: Start → Builder → Chat.',
+  desc:'No bar, just capsules. Back, store, bag and account are dark green pills joined by soft necks. It hides on Start and drops in at the builder. Back walks your own path.',
   interaction:'Tap', where:'Every screen',
   setup:"buildBowl('Refreshing');go('builder')", wait:1400, focus:'header.nav', pad:0, wide:true},
  {week:10, label:'Text input', title:'What are you craving?', tone:'Serene',
-  desc:'One word starts the order. Type, or scroll the words inside the glass; a thick cursor waits before the centred text.',
-  interaction:'Type · Scroll', where:'Start',
-  setup:"", wait:600, focus:'#s-start .glass', pad:10},
+  desc:'One word starts the order. The question types itself in and swaps to an example. Type your own word, or slide the dial below the glass through presets.',
+  interaction:'Type · Dial', where:'Start',
+  setup:"", wait:1200, focus:'#s-start .glass, #dial', pad:14},
  {week:'Final', label:'One word, six bowls', title:'Bowl ring', tone:'Serene',
   desc:'After pre-final feedback, Start and Discover became one place. Pick a word and six bowls open around it.',
   interaction:'Tap', where:'Start → Next',
