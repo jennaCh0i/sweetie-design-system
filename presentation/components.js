@@ -16,8 +16,8 @@ window.sweetieRegion=function(doc,c){
   return {x:Math.round(x),y:Math.round(y),w:Math.round(w),h:Math.round(h)};
 };
 window.SWEETIE_COMPONENTS = [
- {week:1, label:'Loaders', title:'Orb loader', tone:'Serene',
-  desc:'Finding your bowl. A round orb with a dark core and a pale ring breathes while the count runs to 100, then rests on “Bowl ready”.',
+ {week:1, label:'Loaders', title:'Pool loader', tone:'Serene',
+  desc:'Finding your bowl. One shape breathes from a small circle into the rounded Sweetie hexagon, twice, then rests on “Bowl ready”.',
   interaction:'Watch', where:'Start → Next',
   setup:"runPool($('#s-start'))", wait:1400, focus:'#s-start .pool', w:420, h:420, replay:true},
  {week:2, label:'Badges & tooltips', title:'Store tooltip', tone:'Serene',

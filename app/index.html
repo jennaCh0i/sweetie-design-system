@@ -1015,17 +1015,6 @@ svg.cmp-ic :is(path,circle,rect){vector-effect:non-scaling-stroke;stroke-width:v
 .sc-card small{font-size:var(--t-cap);color:var(--text-3)}
 @media (prefers-reduced-motion:reduce){#app.sc-open .sc,#app.sc-closing .sc{animation:none}.dial-ptr{box-shadow:none}}
 
-/* ═════════════ Dec 17 · orb loader + joined-pill nav ═════════════ */
-/* loader: a round orb, dark core inside a pale ring, with a count in the middle. The core breathes */
-@property --core{syntax:'<percentage>';inherits:false;initial-value:26%}
-.pool svg{display:none}
-.pool .orb{position:absolute;left:50%;top:50%;width:184px;height:184px;margin:-92px 0 0 -92px;border-radius:50%;display:grid;place-items:center;--core:26%;
-  background:radial-gradient(circle closest-side,#003A31 0,#0A5444 calc(var(--core)*.55),#5E9E64 calc(var(--core)*1.2),#D3E6BC calc(var(--core)*1.65),#E8F1D9 calc(var(--core)*1.9),#BCD9A0 78%,#6FA568 91%,#2E6E4A 100%);
-  box-shadow:inset 0 0 22px rgba(0,40,30,.38),0 28px 60px -24px rgba(0,40,30,.5);animation:orb 3.2s cubic-bezier(.45,0,.55,1) infinite alternate;transition:--core 1.2s var(--ease)}
-@keyframes orb{from{--core:26%}to{--core:35%}}
-.pool .num{font-style:normal;font-size:15px;font-weight:600;color:#E8F1D9;font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.pool.done .orb{animation:none;--core:38%}
-@media (prefers-reduced-motion:reduce){.pool .orb{animation:none}}
 /* ═════════════ Dec 17 · Start: one big breathing bowl (no dial) ═════════════ */
 @property --br{syntax:'<number>';inherits:true;initial-value:0}
 #s-start .dial{display:none}
@@ -1296,16 +1285,6 @@ function hexD(w,h,r,flat=true){
   // all three rings share the outer Pool hexagon, scaled 188 / 152 / 112 px wide (30% smaller) (one shape, three sizes)
   $$('.pool').forEach(pool=>{ const v=$('.p1',pool); v.setAttribute('viewBox','-100 -100 200 200'); v.setAttribute('width','200'); v.setAttribute('height','200');
     v.innerHTML='<path/><path class="sage"/>'; $$('.p2,.p3',pool).forEach(x=>x.remove()); });
-})();
-
-/* ═════════════ Dec 17 · orb count + nav necks ═════════════ */
-(()=>{
-  $$('.pool').forEach(pool=>pool.insertAdjacentHTML('afterbegin','<i class="orb" aria-hidden="true"><b class="num">0</b></i>'));
-  const count=pool=>{ cancelAnimationFrame(pool._cnt); const n=$('.num',pool), t0=performance.now(), D=6800;
-    const step=t=>{ const k=Math.min(1,(t-t0)/D); n.textContent=Math.round(100*(1-Math.pow(1-k,2.2))); if(k<1) pool._cnt=requestAnimationFrame(step); };
-    pool._cnt=requestAnimationFrame(step); };
-  const _reset=poolReset; poolReset=function(pool,label){ _reset(pool,label); count(pool); };
-  const _settle=poolSettle; poolSettle=async function(pool,label){ const p=_settle(pool,label); setTimeout(()=>{cancelAnimationFrame(pool._cnt); $('.num',pool).textContent='100';},400); return p; };
 })();
 
 /* ═════════════ Device fit ═════════════ */
