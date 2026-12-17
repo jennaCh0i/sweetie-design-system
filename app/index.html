@@ -1045,6 +1045,26 @@ svg.cmp-ic :is(path,circle,rect){vector-effect:non-scaling-stroke;stroke-width:v
 .nav .j::after{content:"";position:absolute;left:-16px;top:50%;width:22px;height:28px;margin-top:-14px;transform:none;background:#0D4A3F;pointer-events:none;
   -webkit-mask:radial-gradient(circle at 50% -6px,transparent 13.5px,#000 14px),radial-gradient(circle at 50% calc(100% + 6px),transparent 13.5px,#000 14px);-webkit-mask-composite:source-in;
   mask:radial-gradient(circle at 50% -6px,transparent 13.5px,#000 14px),radial-gradient(circle at 50% calc(100% + 6px),transparent 13.5px,#000 14px);mask-composite:intersect}
+
+/* ═════════════ Dec 17 · Start: one big breathing bowl (no dial) ═════════════ */
+@property --br{syntax:'<number>';inherits:true;initial-value:0}
+#s-start .dial{display:none}
+#s-start .glass.glass,#s-start .picker.picker{scale:1.2;transition:transform 1.1s cubic-bezier(.55,0,.2,1.12),scale 1.1s cubic-bezier(.55,0,.2,1.12),opacity .8s var(--ease),filter .8s var(--ease)}
+#s-start.suggest .glass.glass,#s-start.suggest .picker.picker{scale:1}
+#s-start .glass{--br:0;animation:breathe 9s cubic-bezier(.45,0,.55,1) infinite}
+#s-start.suggest .glass,#s-start.loading .glass{animation:none}
+#s-start .glass .pane{display:block;position:absolute;inset:0;
+  background:radial-gradient(closest-side,
+    rgba(84,176,92,calc(.55 + var(--br)*.25)) 0,
+    rgba(149,204,98,.42) calc(38% + var(--br)*10%),
+    rgba(214,240,190,.55) calc(62% + var(--br)*12%),
+    rgba(170,236,214,calc(.35 + var(--br)*.35)) calc(74% + var(--br)*12%),
+    rgba(232,241,217,.10) calc(92% + var(--br)*8%));
+  filter:blur(6px)}
+/* the glass inhales for 4 s, holds, exhales for 4 s */
+@keyframes breathe{0%,100%{--br:0;transform:scale(1)}45%,55%{--br:1;transform:scale(1.025)}}
+#s-start .entry:focus-within~*,#s-start .glass:has(~.picker .entry:focus-within){animation-duration:6s}
+@media (prefers-reduced-motion:reduce){#s-start .glass{animation:none}}
 </style>
 </head>
 <body>
