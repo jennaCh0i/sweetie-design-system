@@ -1076,6 +1076,41 @@ svg.cmp-ic :is(path,circle,rect){vector-effect:non-scaling-stroke;stroke-width:v
 /* after Next the centre bowl wears the same clear glass as the ring, keeping only the breathing green core */
 #s-start.suggest .glass .pane{background:radial-gradient(closest-side,rgba(84,176,92,calc(.5 + var(--br)*.2)) 0,rgba(149,204,98,.28) calc(40% + var(--br)*10%),rgba(149,204,98,0) 78%),radial-gradient(closest-side,rgba(255,255,255,.08) 0,rgba(255,255,255,.08) 55%,rgba(255,255,255,.18))}
 #s-start.suggest .glass svg.rim path{fill:url(#optglass);stroke:rgba(255,255,255,.7)}
+
+/* ═════════════ Dec 17 · Start: swipe between words; Sweetie as a bookmark ═════════════ */
+#s-start .next{display:none}
+.kw-side{position:absolute;top:50%;translate:0 calc(var(--xh) / 2 - 32.5px);margin-top:-22px;height:44px;display:flex;align-items:center;gap:10px;padding:0 6px;
+  color:var(--cream-100);font-size:28px;letter-spacing:-.02em;opacity:.9;z-index:6;
+  transition:opacity .5s var(--ease),filter .5s var(--ease),transform .35s var(--ease)}
+.kw-side span{font-size:26px;line-height:1;transition:transform .35s var(--ease)}
+.kw-side b{font-weight:400;text-transform:lowercase}
+.kw-side.prev{left:48px}.kw-side.nextw{right:48px}
+.kw-side.prev:hover span{transform:translateX(-4px)}.kw-side.nextw:hover span{transform:translateX(4px)}
+.kw-side:hover{opacity:1}
+.kw-side.swap b{animation:kwSide .45s var(--ease)}
+@keyframes kwSide{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}
+#s-start.suggest .kw-side,#s-start.loading .kw-side{opacity:0;filter:blur(6px);pointer-events:none}
+#s-start .glass{cursor:grab;touch-action:pan-y}
+#s-start.swiping .glass{cursor:grabbing}
+/* the word slides in from the side you swiped toward */
+#kw.slide-l{animation:kwInL .45s var(--ease)}#kw.slide-r{animation:kwInR .45s var(--ease)}
+@keyframes kwInL{from{opacity:0;transform:translateX(36px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes kwInR{from{opacity:0;transform:translateX(-36px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+/* Sweetie: a bookmark tab on the left edge; the chat opens out of it */
+#app .sc-launch{left:0;top:107px;bottom:auto;width:60px;height:88px;border-radius:0 18px 18px 0;background:#0D4A3F;
+  box-shadow:0 10px 24px -12px rgba(0,40,30,.55);transform-origin:0 50%;z-index:40}
+#app .sc-launch:hover{transform:translateX(4px)}
+#app .sc-launch .mark{position:static;width:36px;height:34px;filter:none}
+#app .sc-launch .b{right:6px;top:8px}
+#app .sc{clip-path:inset(16px calc(100% - 28px) calc(100% - 92px) 0 round 0 16px 16px 0)}
+@keyframes scOpen{
+  0%{clip-path:inset(16px calc(100% - 28px) calc(100% - 92px) 0 round 0 16px 16px 0);animation-timing-function:cubic-bezier(.3,0,.2,1)}
+  35%{clip-path:inset(0 0 calc(100% - 92px) 0 round 24px);animation-timing-function:cubic-bezier(.45,0,.15,1)}
+  100%{clip-path:inset(0 0 0 0 round 24px)}}
+@keyframes scClose{
+  0%{clip-path:inset(0 0 0 0 round 24px);animation-timing-function:cubic-bezier(.55,0,.6,1)}
+  60%{clip-path:inset(0 0 calc(100% - 92px) 0 round 24px);animation-timing-function:cubic-bezier(.4,0,.6,1)}
+  100%{clip-path:inset(16px calc(100% - 28px) calc(100% - 92px) 0 round 0 16px 16px 0)}}
 </style>
 </head>
 <body>
@@ -1120,6 +1155,8 @@ svg.cmp-ic :is(path,circle,rect){vector-effect:non-scaling-stroke;stroke-width:v
     <div class="opts" id="opts" role="list" aria-label="Suggested bowls"></div>
     <div class="pool" aria-live="polite"><svg class="p1"><path/></svg><svg class="p2"><path/></svg><svg class="p3"><path/></svg><span class="lbl">Finding your bowl…</span></div>
     <button class="bt next" type="button" data-tone="serene" data-level="1" data-kind="tx" id="next"><span class="bt-label">Next</span></button>
+    <button class="kw-side prev" type="button" id="kw-prev" aria-label="Previous word"><span aria-hidden="true">←</span><b></b></button>
+    <button class="kw-side nextw" type="button" id="kw-next" aria-label="Next word"><b></b><span aria-hidden="true">→</span></button>
   </section>
 
   <!-- ═════════════ 03 BOWL BUILDER ═════════════ -->
@@ -2783,6 +2820,24 @@ addEventListener('hashchange',route);
 
 /* hexagon mask for the bowl panes (see .opt .pane) */
 document.documentElement.style.setProperty('--hxmask',`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 220'><path d='${HX}'/></svg>`)}")`);
+
+/* Start: swipe or tap the side words to change the word in the middle; tap the bowl (or press Enter) to go on */
+{ const S=$('#s-start'), G=$('#s-start .glass'), P=$('#kw-prev'), N=$('#kw-next'), L=DIAL.length;
+  const sides=()=>{ const i=dIdx<0?0:dIdx; $('b',P).textContent=DIAL[(i-1+L)%L]; $('b',N).textContent=DIAL[(i+1)%L];
+    [P,N].forEach(b=>{ b.classList.remove('swap'); void b.offsetWidth; b.classList.add('swap'); }); };
+  const step=d=>{ phStop(); const i=((dIdx<0?0:dIdx)+d+L)%L; kw.classList.remove('slide-l','slide-r'); void kw.offsetWidth;
+    dCur=dTgt=i*STEP; dPaint(); kw.classList.remove('word-swap'); kw.classList.add(d>0?'slide-l':'slide-r'); sides(); };
+  const _sw=setWord; setWord=function(w){ _sw(w); sides(); };
+  P.onclick=()=>step(-1); N.onclick=()=>step(1);
+  let sw=null;
+  G.addEventListener('pointerdown',e=>{ if(S.classList.contains('suggest')) return; sw={x:e.clientX,y:e.clientY,id:e.pointerId}; });
+  addEventListener('pointermove',e=>{ if(!sw) return; if(Math.abs(e.clientX-sw.x)>8) S.classList.add('swiping'); });
+  addEventListener('pointerup',e=>{ if(!sw) return; const dx=(e.clientX-sw.x)/(window.SCALE||1), dy=(e.clientY-sw.y)/(window.SCALE||1); sw=null; S.classList.remove('swiping');
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)) step(dx<0?1:-1);
+    else if(Math.abs(dx)<6&&Math.abs(dy)<6&&kw.value.trim()) startNext(); });
+  addEventListener('keydown',e=>{ if(app.dataset.screen!=='start'||S.classList.contains('suggest')||document.activeElement===kw&&kw.value&&!phIdle) return;
+    if(e.key==='ArrowLeft'){ e.preventDefault(); step(-1); } if(e.key==='ArrowRight'){ e.preventDefault(); step(1); } });
+  sides(); }
 </script>
 </body>
 </html>
