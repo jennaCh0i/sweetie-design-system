@@ -1055,12 +1055,14 @@ svg.cmp-ic :is(path,circle,rect){vector-effect:non-scaling-stroke;stroke-width:v
 #s-start.loading .glass{animation:none}
 #s-start .glass .pane{display:block;position:absolute;inset:0;
   background:radial-gradient(closest-side,
-    rgba(84,176,92,calc(.55 + var(--br)*.25)) 0,
-    rgba(149,204,98,.42) calc(38% + var(--br)*10%),
-    rgba(214,240,190,.55) calc(62% + var(--br)*4%),
-    rgba(192,227,150,calc(.4 + var(--br)*.1)) calc(74% + var(--br)*4%),
-    rgba(232,241,217,.10) calc(92% + var(--br)*3%));
-  filter:blur(6px)}
+    rgba(84,176,92,calc(.55 + var(--br)*.2)) 0,
+    rgba(112,188,96,.44) calc(20% + var(--br)*6%),
+    rgba(149,204,98,.32) calc(38% + var(--br)*6%),
+    rgba(184,222,140,.28) calc(56% + var(--br)*4%),
+    rgba(208,234,176,.30) calc(74% + var(--br)*3%),
+    rgba(226,240,206,.30) 92%,
+    rgba(232,241,217,.26) 100%);
+  filter:blur(12px)}
 /* the glass inhales for 4 s, holds, exhales for 4 s */
 @keyframes breathe{0%,100%{--br:0}45%,55%{--br:1}}
 #s-start .glass :is(.pane,svg.rim){transform-origin:50% 50%;transform:scale(calc(1 + var(--br) * .012))}
@@ -1082,7 +1084,7 @@ svg.cmp-ic :is(path,circle,rect){vector-effect:non-scaling-stroke;stroke-width:v
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <radialGradient id="glassfill" cx=".5" cy=".52" r=".56"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></radialGradient>
+  <radialGradient id="glassfill" cx=".5" cy=".52" r=".56"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#fff" stop-opacity=".03"/><stop offset=".6" stop-color="#fff" stop-opacity=".12"/><stop offset=".82" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity=".5"/></radialGradient>
   <radialGradient id="morph-glow" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="95"><stop offset="0" stop-color="#41834F"/><stop offset=".45" stop-color="#95CC62"/><stop offset=".72" stop-color="#C0E396"/><stop offset=".95" stop-color="#F5F3E8"/></radialGradient>
   <radialGradient id="optglass" cx=".5" cy=".52" r=".56"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></radialGradient>
   <radialGradient id="sweetie-glow" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#41834F"/><stop offset=".49" stop-color="#95CC62"/><stop offset=".70" stop-color="#C0E396"/><stop offset="1" stop-color="#F5F3E8"/></radialGradient>
