@@ -1068,6 +1068,11 @@ svg.cmp-ic :is(path,circle,rect){vector-effect:non-scaling-stroke;stroke-width:v
 /* the big bowl sits in the exact middle of the screen on both iPad sizes; after Next it moves to the ring's centre */
 #s-start:not(.suggest) :is(.glass,.picker){translate:0 calc(var(--xh) / 2 - 32.5px)}
 #s-start :is(.glass,.picker){transition-property:transform,scale,translate,opacity,filter!important}
+/* no nav on Start, so the six-bowl ring sits in the true middle of the screen too */
+#s-start.suggest :is(.glass,.picker,.picked,.opts){translate:0 calc(var(--xh) / 2 - 36px)}
+#s-start :is(.picked,.opts){transition-property:opacity,transform,filter,translate}
+/* glass panes are masked to the hexagon as well as clipped: Safari draws the backdrop blur as a square otherwise */
+.opt .pane{-webkit-mask:var(--hxmask) 0 0/100% 100% no-repeat;mask:var(--hxmask) 0 0/100% 100% no-repeat}
 </style>
 </head>
 <body>
@@ -2772,6 +2777,9 @@ function route(){
 }
 if(!route()) ENTER.start();
 addEventListener('hashchange',route);
+
+/* hexagon mask for the bowl panes (see .opt .pane) */
+document.documentElement.style.setProperty('--hxmask',`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 220'><path d='${HX}'/></svg>`)}")`);
 </script>
 </body>
 </html>
