@@ -1075,6 +1075,9 @@ svg.cmp-ic :is(path,circle,rect){vector-effect:non-scaling-stroke;stroke-width:v
 /* glass panes are masked to the hexagon as well as clipped: Safari draws the backdrop blur as a square otherwise */
 .opt .pane{-webkit-mask:var(--hxmask) 0 0/100% 100% no-repeat;mask:var(--hxmask) 0 0/100% 100% no-repeat}
 .opt .pane{background:radial-gradient(closest-side,rgba(255,255,255,.08) 0,rgba(255,255,255,.08) 55%,rgba(255,255,255,.18))}
+/* after Next the centre bowl wears the same clear glass as the ring, keeping only the breathing green core */
+#s-start.suggest .glass .pane{background:radial-gradient(closest-side,rgba(84,176,92,calc(.5 + var(--br)*.2)) 0,rgba(149,204,98,.28) calc(40% + var(--br)*10%),rgba(149,204,98,0) 78%),radial-gradient(closest-side,rgba(255,255,255,.08) 0,rgba(255,255,255,.08) 55%,rgba(255,255,255,.18))}
+#s-start.suggest .glass svg.rim path{fill:url(#optglass);stroke:rgba(255,255,255,.7)}
 </style>
 </head>
 <body>
