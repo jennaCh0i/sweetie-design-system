@@ -1096,25 +1096,6 @@ svg.cmp-ic :is(path,circle,rect){vector-effect:non-scaling-stroke;stroke-width:v
 #kw.slide-l{animation:kwInL .45s var(--ease)}#kw.slide-r{animation:kwInR .45s var(--ease)}
 @keyframes kwInL{from{opacity:0;transform:translateX(36px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 @keyframes kwInR{from{opacity:0;transform:translateX(-36px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
-/* Sweetie: a cream bookmark on the left edge; the tab itself grows into the chat panel */
-#app .sc-launch{left:0;top:107px;bottom:auto;width:60px;height:88px;padding-left:2px;border-radius:0 18px 18px 0;background:#F9F6E6;
-  box-shadow:0 10px 24px -14px rgba(0,40,30,.45);z-index:40;
-  transition:width .45s cubic-bezier(.32,.72,0,1),opacity .2s var(--ease),filter .4s var(--ease)}
-#app .sc-launch:hover{width:70px;transform:none}
-#app .sc-launch .mark{position:static;width:34px;height:32px;filter:none}
-#app .sc-launch .b{right:6px;top:8px}
-#app.sc-open .sc-launch,#app.sc-closing .sc-launch{opacity:0;transform:none;transition-duration:.12s}
-#app .sc{left:0;border-radius:0 var(--r-lg) var(--r-lg) 0;background:#F9F6E6;
-  clip-path:inset(16px calc(100% - 60px) calc(100% - 104px) 0 round 0 18px 18px 0)}
-#app.sc-open .sc{clip-path:inset(0 0 0 0 round 0 24px 24px 0)}
-@keyframes scOpen{
-  0%{clip-path:inset(16px calc(100% - 60px) calc(100% - 104px) 0 round 0 18px 18px 0);animation-timing-function:cubic-bezier(.5,0,.3,1)}
-  38%{clip-path:inset(0 0 calc(100% - 104px) 0 round 0 24px 24px 0);animation-timing-function:cubic-bezier(.3,0,.1,1)}
-  100%{clip-path:inset(0 0 0 0 round 0 24px 24px 0)}}
-@keyframes scClose{
-  0%{clip-path:inset(0 0 0 0 round 0 24px 24px 0);animation-timing-function:cubic-bezier(.5,0,.7,1)}
-  58%{clip-path:inset(0 0 calc(100% - 104px) 0 round 0 24px 24px 0);animation-timing-function:cubic-bezier(.3,0,.2,1)}
-  100%{clip-path:inset(16px calc(100% - 60px) calc(100% - 104px) 0 round 0 18px 18px 0)}}
 </style>
 </head>
 <body>
@@ -1231,7 +1212,7 @@ svg.cmp-ic :is(path,circle,rect){vector-effect:non-scaling-stroke;stroke-width:v
   <aside class="sheet" id="sheet" aria-label="Details"><div class="sheet-in" id="sheet-in"></div><div class="sh-foot" id="sheet-foot"></div></aside>
   <div class="veil" id="veil"><div class="pool" aria-live="polite"><svg class="p1"><path/></svg><svg class="p2"><path/></svg><svg class="p3"><path/></svg><span class="lbl">Placing your order…</span></div></div>
   <div class="toast" id="toast" role="status"></div>
-  <button class="sg cream sc-launch" id="sc-launch" type="button" aria-label="Chat with Sweetie" aria-expanded="false" aria-controls="sc"><img class="mark" src="assets/sweetie-mark-ink.png" alt=""><span class="b new on" aria-hidden="true"></span></button>
+  <button class="sg cream sc-launch" id="sc-launch" type="button" aria-label="Chat with Sweetie" aria-expanded="false" aria-controls="sc"><img class="mark" src="assets/sweetie-mark-cream.png" alt=""><span class="b new on" aria-hidden="true"></span></button>
   <aside class="sc" id="sc" aria-label="Sweetie chat" aria-hidden="true"><div class="sc-head"><span class="sc-av"><img src="assets/sweetie-mark-cream.png" alt=""></span><div class="sc-who"><b>Sweetie</b><span>Here to help</span></div><button class="sc-x" id="sc-x" type="button" aria-label="Close chat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="sc-body" id="sc-body" role="log" aria-live="polite"><span class="sc-day">Today</span></div><div class="sc-chips" id="sc-chips"></div><form class="sc-form" id="sc-form"><input id="sc-in" placeholder="Ask Sweetie…" autocomplete="off" aria-label="Message Sweetie"><button class="send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></form></aside>
 </div>
   <div id="sb-scrim"></div>
