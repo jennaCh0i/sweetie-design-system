@@ -2768,7 +2768,12 @@ document.documentElement.style.setProperty('--hxmask',`url("data:image/svg+xml,$
   const sides=()=>{ const i=dIdx<0?0:dIdx, q=onQ(); $('b',P).textContent=DIAL[q?L-1:(i-1+L)%L]; $('b',N).textContent=DIAL[q?0:(i+1)%L];
     [P,N].forEach(b=>{ b.classList.remove('swap'); void b.offsetWidth; b.classList.add('swap'); }); };
   const step=d=>{ const q=onQ(); phStop(); S.classList.remove('intro'); const i=q?(d>0?0:L-1):((dIdx<0?0:dIdx)+d+L)%L; kw.classList.remove('slide-l','slide-r'); void kw.offsetWidth;
-    dCur=dTgt=i*STEP; dPaint(); if(kw.value!==DIAL[i]) setWord(DIAL[i]); kw.classList.remove('word-swap'); kw.classList.add(d>0?'slide-l':'slide-r'); sides(); };
+    dCur=dTgt=i*STEP; dPaint(); if(kw.value!==DIAL[i]) setWord(DIAL[i]); kw.classList.remove('word-swap'); kw.classList.add(d>0?'slide-l':'slide-r'); sides(); swiped=true; clearTimeout(backT); backT=setTimeout(back,9000); };
+  // left alone for a while after a swipe, the bowl drifts back to asking "What are you craving?"
+  let swiped=false, backT=null;
+  const back=()=>{ if(!swiped||app.dataset.screen!=='start'||S.classList.contains('suggest')||S.classList.contains('loading')) return;
+    swiped=false; kw.classList.remove('slide-l','slide-r','word-swap'); kw.value=''; placeBar(); phStart(); sides(); };
+  kw.addEventListener('input',()=>{ swiped=false; clearTimeout(backT); });
   const _sw=setWord; setWord=function(w){ _sw(w); sides(); };
   P.onclick=()=>step(-1); N.onclick=()=>step(1);
   let sw=null;
