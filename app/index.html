@@ -1070,6 +1070,11 @@ svg.cmp-ic :is(path,circle,rect){vector-effect:non-scaling-stroke;stroke-width:v
 #s-start .pool{translate:0 18px;transition:opacity .6s var(--ease) 0s,visibility 0s linear .6s}
 #s-start.loading .pool{transition:opacity .6s var(--ease) .4s,visibility 0s}
 #s-start.loading>*:not(.pool),#s-start.loading .picked>*{transition:opacity .4s var(--ease),filter .4s var(--ease)!important;transition-delay:0s!important}
+
+/* sliders: the spring in the slider engine moves --p, so no CSS easing on width/position (it fought the finger) */
+.sbar .fill,.sbar.is-drag .fill{transition:opacity .5s var(--ease)}
+.sbar.p-in .portion{transition:opacity .3s}
+.sbar .bubble{transition:opacity .3s var(--ease)}
 </style>
 </head>
 <body>
@@ -1668,7 +1673,18 @@ function slider(el,o){
   const tOf=x=>(x-min)/(max-min), q=x=>clamp(Math.round((x-min)/step)*step+min,min,max);
   el.setAttribute('role','slider'); el.tabIndex=0; el.setAttribute('aria-valuemin',min); el.setAttribute('aria-valuemax',max);
   if(o.label) el.setAttribute('aria-label',o.label);
-  function paint(t){const [A,B]=R();el.style.setProperty('--p',(A+t*(B-A)).toFixed(4));}
+  // fluid motion: --p is driven by a spring each frame (no CSS width transition), so the fill follows the finger
+  // without stutter and glides onto the nearest stop on release, with a soft settle
+  let cur=null, vel=0, tgt=0, raf=0, last=0;
+  const put=x=>el.style.setProperty('--p',x.toFixed(4));
+  function tick(now){ const dt=Math.min(.032,(now-last)/1000||.016); last=now;
+    const w=drag?34:17, z=drag?1:.72; // stiffer while dragging; a little overshoot when it lands
+    vel+=(-w*w*(cur-tgt)-2*z*w*vel)*dt; cur+=vel*dt; put(cur);
+    if(Math.abs(cur-tgt)<.0004&&Math.abs(vel)<.002){ cur=tgt; vel=0; put(cur); raf=0; return; }
+    raf=requestAnimationFrame(tick); }
+  function paint(t){const [A,B]=R(); tgt=A+t*(B-A);
+    if(cur==null||matchMedia('(prefers-reduced-motion: reduce)').matches){ cur=tgt; vel=0; put(cur); return; }
+    if(!raf){ last=performance.now(); raf=requestAnimationFrame(tick); }}
   function set(nv,tp){nv=q(nv);const changed=nv!==v;v=nv;el.setAttribute('aria-valuenow',v);el.setAttribute('aria-valuetext',o.text(v));
     paint(tp==null?tOf(v):tp);o.onChange&&o.onChange(v,{drag,changed});}
   function at(e){const [A,B]=R(),r=el.getBoundingClientRect(),f=(e.clientX-r.left)/r.width,t=clamp((f-A)/(B-A),0,1);set(q(min+t*(max-min)),t);}
