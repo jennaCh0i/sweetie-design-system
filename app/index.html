@@ -2782,6 +2782,14 @@ document.documentElement.style.setProperty('--hxmask',`url("data:image/svg+xml,$
   S.classList.add('intro'); setTimeout(()=>{ S.classList.remove('intro'); sides(); },2400);
   new MutationObserver(()=>{ if(onQ()) sides(); }).observe(PH,{attributes:true,attributeFilter:['data-full']});
   sides(); }
+
+/* idle: untouched for a minute, the app goes back to the first page (not inside the presentation's embeds) */
+if(!EMBED){ const IDLE=(+new URLSearchParams(location.search).get('idle')||60)*1000; let idleT=null;
+  const home=()=>{ if(app.classList.contains('sc-open')) $('#sc-x').click(); closeSheet(); hist.length=0;
+    if(app.dataset.screen!=='start') go('start',{push:false}); else closeSuggest();
+    if(document.activeElement===kw) kw.blur(); if(kw.value){ kw.value=''; kw.dispatchEvent(new Event('input')); } setTimeout(phStart,600); };
+  const poke=()=>{ clearTimeout(idleT); idleT=setTimeout(home,IDLE); };
+  ['pointerdown','pointermove','keydown','wheel','touchstart'].forEach(t=>addEventListener(t,poke,{passive:true,capture:true})); poke(); }
 </script>
 </body>
 </html>
